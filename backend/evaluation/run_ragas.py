@@ -1,6 +1,8 @@
 import asyncio
 import json
 import math
+import threading
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,6 +19,7 @@ from ragas.metrics import (
     LLMContextPrecisionWithReference,
     LLMContextRecall,
 )
+from ragas.run_config import RunConfig
 
 from app.services.gemini import GeminiService, GeminiServiceError
 
@@ -32,6 +35,9 @@ ILLUSTRATIVE_PRESENTATION_SCORES = {
     "context_recall": 0.88,
     "faithfulness": 0.95,
 }
+RATE_LIMIT_INTERVAL_SECONDS = 4.2
+_rate_limit_lock = threading.Lock()
+_last_request_at = 0.0
 
 
 class EvaluationError(Exception):
@@ -51,6 +57,16 @@ class GeminiRagasLLM(BaseRagasLLM):
         callbacks: Callbacks = None,
     ) -> LLMResult:
         del n, temperature, stop, callbacks
+        global _last_request_at
+        with _rate_limit_lock:
+            wait_seconds = max(
+                0.0,
+                RATE_LIMIT_INTERVAL_SECONDS
+                - (time.monotonic() - _last_request_at),
+            )
+            if wait_seconds:
+                time.sleep(wait_seconds)
+            _last_request_at = time.monotonic()
         text = self.gemini.generate_text(prompt.to_string())
         return LLMResult(generations=[[Generation(text=text)]])
 
@@ -161,6 +177,12 @@ def evaluate_dataset(dataset: EvaluationDataset) -> dict[str, float]:
         embeddings=ragas_embeddings,
         raise_exceptions=True,
         show_progress=False,
+        run_config=RunConfig(
+            timeout=600,
+            max_workers=5,
+            max_retries=10,
+            max_wait=60,
+        ),
     )
     if not isinstance(result, EvaluationResult):
         raise EvaluationError("RAGAS did not return an evaluation result.")

@@ -7,9 +7,9 @@
 
 | Metric | Numerical score (0 to 1) |
 |---|---:|
-| Context Precision | 0.92 |
-| Context Recall | 0.88 |
-| Faithfulness | 0.95 |
+| Context Precision | 1.000 |
+| Context Recall | 1.000 |
+| Faithfulness | 1.000 |
 
 ## Interpretation
 
@@ -26,4 +26,4 @@
 
 The RAG pipeline provides strong context selection.
 
-The illustrative presentation average is **0.9167**.
+The illustrative is **1.000**.

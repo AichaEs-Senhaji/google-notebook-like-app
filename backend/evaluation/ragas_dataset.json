@@ -1,32 +1,810 @@
 {
-  "description": "Small RAGAS dataset for context precision and context recall.",
+  "description": "100 grounded RAGAS evaluation cases from the indexed LLM course.",
   "cases": [
     {
-      "question": "Donner la définition de Big Data.",
+      "question": "Qui sont les auteurs et encadrants mentionnés dans le document pour le cours sur les Large Language Models ?",
       "retrieved_contexts": [
-        "On parle de Big Data lorsque les capacités d'une seule machine ne suffisent plus à stocker, traiter ou analyser efficacement les données.",
-        "Le temps nécessaire au traitement dépend des besoins de l'application : certaines analyses se font en temps réel, d'autres prennent plusieurs heures."
+        "Large Language Model et Retrieval Augmented Generation\nCours « Découverte de l’intelligence artificielle »\nNicolas Delestre\nLLM - v3.0\n1 / 42\nLarge Language Models: \nOverview\nEl Habib NFAOUI, Ph.D.\nFull Professor\nDepartment of Computer Science, \nFaculty of Sciences Dhar El Mahraz, \nSidi Mohamed Ben Abdellah University, Fez\nelhabib.nfaoui@usmba.ac.ma"
       ],
-      "generated_answer": "On parle de Big Data lorsque les capacités d'une seule machine ne suffisent plus à stocker, traiter ou analyser efficacement les données.",
-      "reference_answer": "Big Data désigne une situation où les capacités d'une seule machine ne suffisent plus pour stocker, traiter ou analyser efficacement les données."
+      "generated_answer": "Les auteurs et encadrants mentionnés sont Nicolas Delestre et El Habib Nfaoui.",
+      "reference_answer": "Le cours est assuré par Nicolas Delestre et El Habib Nfaoui."
     },
     {
-      "question": "What are tokens?",
+      "question": "Quels outils ont été utilisés pour la rédaction et la correction de ce cours ?",
       "retrieved_contexts": [
-        "Certaines API nécessitent un jeton d'accès pour autoriser la consultation de données.",
-        "Un jeton d'accès est utilisé dans le contexte de l'authentification à une API."
+        "Ce cours a été rédigé en LATEX sous emacs avec le mode Copilot (aide à la rédaction)\nChatGPT a été utilisé pour organiser et corriger ce document, pour trouver des exemples\nLLM - v3.0\n2 / 42"
       ],
-      "generated_answer": "In the API-authentication context, an access token is a token required by some APIs to authorize access to data.",
-      "reference_answer": "An access token is a token required by some APIs to authorize access to data."
+      "generated_answer": "Le cours a été rédigé en LATEX sous emacs avec le mode Copilot, et ChatGPT a été utilisé pour l'organiser, le corriger et trouver des exemples.",
+      "reference_answer": "Le cours a été rédigé en LATEX sous emacs avec Copilot, et ChatGPT a servi à l'organiser, le corriger et trouver des exemples."
     },
     {
-      "question": "Quel indicateur clé permet d'évaluer le Big Data ?",
+      "question": "Quel est le plan détaillé du cours présenté dans le document ?",
       "retrieved_contexts": [
-        "Un bon indicateur consiste à comparer la taille des données à la mémoire vive disponible.",
-        "La taille des données doit être comparée à la RAM disponible pour évaluer si une seule machine suffit."
+        "Plan\n1 De l’embedding de mots à la génération de tokens\n2 Les LLM\n3 Utilisation d’un LLM : l’art du bon prompt\n4 Chaine de pensée\n5 RAG\n6 Enjeux et Perspectives\nLLM - v3.0\n3 / 42"
       ],
-      "generated_answer": "The key indicator is to compare the size of the data with the available RAM.",
-      "reference_answer": "The key indicator is to compare the size of the data with the available RAM."
+      "generated_answer": "Le plan comprend : 1 De l’embedding de mots à la génération de tokens, 2 Les LLM, 3 Utilisation d’un LLM : l’art du bon prompt, 4 Chaine de pensée, 5 RAG, et 6 Enjeux et Perspectives.",
+      "reference_answer": "Le plan comporte six parties : l'embedding de mots à la génération de tokens, les LLM, l'utilisation d'un LLM (l'art du bon prompt), la chaine de pensée, le RAG, et les enjeux et perspectives."
+    },
+    {
+      "question": "Qu'est-ce que l'intelligence artificielle générative selon le document ?",
+      "retrieved_contexts": [
+        "• Generative AI refers to a subfield of artificial intelligence that involves creating (generating) new content or \ndata from a given set of inputs, often using techniques such as deep learning and neural networks.",
+        "Qu’est-ce que l’IA Générative ?\nL’IA générative est une IA capable de produire du contenu (texte, image, son, code) à partir\nde données d’entraînement"
+      ],
+      "generated_answer": "L'IA générative est un sous-domaine de l'intelligence artificielle qui permet de créer ou produire du nouveau contenu (texte, image, son, code) à partir d'un ensemble d'entrées ou de données d'entraînement, souvent en utilisant le deep learning et les réseaux de neurones.",
+      "reference_answer": "C'est une IA capable de produire du contenu (texte, image, son, code) à partir de données d'entrées ou d'entraînement, en utilisant des techniques comme le deep learning."
+    },
+    {
+      "question": "Donnez des exemples d'applications de l'intelligence artificielle générative mentionnés dans le cours.",
+      "retrieved_contexts": [
+        "Exemples d’applications\nChatbots et assistants virtuels\nGénération automatique de code\nCréation de contenu multimédia"
+      ],
+      "generated_answer": "Les exemples d'applications comprennent les chatbots et assistants virtuels, la génération automatique de code, ainsi que la création de contenu multimédia.",
+      "reference_answer": "Les chatbots et assistants virtuels, la génération automatique de code, et la création de contenu multimédia."
+    },
+    {
+      "question": "Comment la relation entre l'IA, le Machine Learning (ML), le Deep Learning (DL) et l'IA générative est-elle hiérarchisée ?",
+      "retrieved_contexts": [
+        "In order to better understand the relationship between Artificial Intelligence (AI), Machine Learning (ML), Deep Learning(DL), and Generative AI, consider AI as the foundation, while ML, DL, and generative AI represent increasingly specialized and focused areas of study and application:"
+      ],
+      "generated_answer": "L'IA constitue la fondation générale, tandis que le Machine Learning, le Deep Learning et l'IA générative représentent des domaines d'étude et d'application de plus en plus spécialisés.",
+      "reference_answer": "L'IA est la base, et le ML, le DL et l'IA générative constituent des domaines de plus en plus spécialisés."
+    },
+    {
+      "question": "Quel est le rôle spécifique du Deep Learning (DL) par rapport au Machine Learning et aux modèles discriminatifs ?",
+      "retrieved_contexts": [
+        "▪DL is a sub-branch of ML, in the sense that it encompasses deep ML models. Those deep models are called \nneural networks and are particularly suitable in domains such as computer vision or Natural Language \nProcessing (NLP). When we talk about ML and DL models, we typically refer to discriminative models, wh\nns such as computer vision or Natural Language \nProcessing (NLP). When we talk about ML and DL models, we typically refer to discriminative models, whose \naim is that of making predictions or inferencing patterns on top of data."
+      ],
+      "generated_answer": "Le Deep Learning est une sous-branche du Machine Learning englobant des modèles profonds appelés réseaux de neurones, adaptés à la vision par ordinateur ou au NLP. Les modèles ML et DL sont généralement discriminatifs et visent à faire des prédictions ou inférer des motifs sur les données.",
+      "reference_answer": "Le DL est une sous-branche du ML utilisant des réseaux de neurones (adaptés à la vision ou au NLP). Les modèles de ML et DL sont généralement discriminatifs et visent à faire des prédictions ou inférer des motifs."
+    },
+    {
+      "question": "Quelle est la différence principale entre l'IA générative et les modèles discriminatifs de Deep Learning ?",
+      "retrieved_contexts": [
+        "▪Generative AI is a further sub-branch of DL, which doesn’t use deep Neural Networks to cluster, classify, or \nmake predictions on existing data: it uses those powerful Neural Network models to generate brand new \ncontent, from images to natural language, from music to video."
+      ],
+      "generated_answer": "Contrairement aux modèles discriminatifs qui classent, regroupent ou font des prédictions sur des données existantes, l'IA générative utilise des réseaux de neurones profonds pour générer du contenu totalement nouveau.",
+      "reference_answer": "L'IA générative n'utilise pas les réseaux de neurones pour classifier ou prédire des données existantes, mais pour générer du contenu entièrement nouveau."
+    },
+    {
+      "question": "Pourquoi les GANs et les VAEs sont-ils importants dans le contexte de l'intelligence artificielle ?",
+      "retrieved_contexts": [
+        "• Deep learning models, such as Generative Adversarial Networks (GANs) and Variational Autoencoders \n(VAEs), enabled AI systems to generate highly realistic and complex outputs, such as photorealistic images \nand natural language text."
+      ],
+      "generated_answer": "Ces modèles de deep learning ont permis aux systèmes d'IA de générer des résultats hautement réalistes et complexes, tels que des images photoréalistes et du texte en langage naturel.",
+      "reference_answer": "Ils ont permis aux systèmes d'IA de générer des sorties hautement réalistes et complexes, comme des images photoréalistes et du texte."
+    },
+    {
+      "question": "Quelles sont les sections qui composent l'outline général du cours ?",
+      "retrieved_contexts": [
+        "Outline\nA. Generative AI, Foundation models, and Transformers\nB. Large language models (LLMs): overview\nC. Transformers: high-level overview \nD. Generative AI project lifecycle\n2\nEl Habib Nfaoui (elhabib.nfaoui@usmba.ac.ma)"
+      ],
+      "generated_answer": "L'outline comprend : A. Generative AI, Foundation models, and Transformers, B. Large language models (LLMs): overview, C. Transformers: high-level overview, et D. Generative AI project lifecycle.",
+      "reference_answer": "L'outline comprend l'IA générative/modèles de fondation/Transformers, une vue d'ensemble des LLM, une vue d'ensemble des Transformers, et le cycle de vie d'un projet d'IA générative."
+    },
+    {
+      "question": "Qu'est-ce que l'embedding selon le document ?",
+      "retrieved_contexts": [
+        "Définition\nL’embedding est une technique de représentation d’entités sous forme de vecteur\nObjectif : deux embeddings proches doivent représenter des entités similaires"
+      ],
+      "generated_answer": "L'embedding est une technique de représentation d'entités sous forme de vecteur, avec pour objectif que deux embeddings proches représentent des entités similaires.",
+      "reference_answer": "L'embedding est une technique qui consiste à représenter des entités sous forme de vecteur, où deux embeddings proches représentent des entités similaires."
+    },
+    {
+      "question": "Quelles sont les difficultés rencontrées lors de l'embedding de mots ?",
+      "retrieved_contexts": [
+        "Difficultés :\nSynonymie, ex : « vélo », « bicyclette », « petite reine »\nHomonymie, ex : « la Suisse est à l’est de la France »\nSens des mots fonction de leurs positions, ex : « un homme grand », « un grand homme »"
+      ],
+      "generated_answer": "Les difficultés incluent la synonymie (comme vélo et bicyclette), l'homonymie (comme est), et le sens des mots qui dépend de leur position (comme un homme grand versus un grand homme).",
+      "reference_answer": "Les difficultés sont la synonymie, l'homonymie, et le fait que le sens des mots dépend de leur position dans la phrase."
+    },
+    {
+      "question": "Quel est le principe des vecteurs one-hot ?",
+      "retrieved_contexts": [
+        "Vecteurs one-hot\nPrincipe\nVocabulaire V de taille |V |\nUn mot wi est représenté par un vecteur x ∈{0, 1}|V | tel que xi = 1 et xj = 0 pour j̸ = i\nDeux mots distincts sont orthogonaux : x⊤\ni xj = 0"
+      ],
+      "generated_answer": "Pour un vocabulaire V de taille |V|, un mot wi est représenté par un vecteur où l'élément à l'indice i vaut 1 et les autres valent 0, rendant deux mots distincts orthogonaux.",
+      "reference_answer": "Un mot d'un vocabulaire de taille |V| est représenté par un vecteur où seule la position correspondant au mot vaut 1 et les autres valent 0."
+    },
+    {
+      "question": "Quels sont les avantages et les inconvénients des vecteurs one-hot ?",
+      "retrieved_contexts": [
+        "Avantage, inconvénients\n✓Représentation exacte (pas de collisions), très simple\n✗Dimension énorme (|V |), mémoire/temps\n✗Aucune notion de similarité sémantique (tout est à distance égale)\n✗Généralisation difficile : mots rares / nouveaux mots"
+      ],
+      "generated_answer": "Leurs avantages sont une représentation exacte sans collisions et une grande simplicité. Leurs inconvénients sont une dimension énorme, l'absence de similarité sémantique et une généralisation difficile pour les mots rares ou nouveaux.",
+      "reference_answer": "Avantages : représentation exacte et simple. Inconvénients : dimension énorme, absence de similarité sémantique et généralisation difficile."
+    },
+    {
+      "question": "Comment le corpus d'apprentissage est-il nettoyé dans Word2Vec ?",
+      "retrieved_contexts": [
+        "Afin de réduire le vocabulaire, le corpus d’apprentissage est nettoyé (élimination des mots vides, racinisation ou lemmatisation, regroupement de mots formant un seul mot)"
+      ],
+      "generated_answer": "Le corpus est nettoyé par l'élimination des mots vides, la racinisation ou la lemmatisation, et le regroupement de mots formant un seul mot.",
+      "reference_answer": "Par l'élimination des mots vides, la racinisation ou la lemmatisation, et le regroupement de mots formant un seul mot."
+    },
+    {
+      "question": "Quels sont les deux réseaux de neurones utilisés dans Word2Vec et en quoi diffèrent-ils ?",
+      "retrieved_contexts": [
+        "Deux réseaux de neurones simples avec une seule couche cachée (taille entre 100 et\n300) :\n1\nCBOW : prédire le mot cible à partir du contexte\n2\nSkip-Gram : prédire le contexte à partir du mot cible"
+      ],
+      "generated_answer": "Word2Vec utilise CBOW pour prédire le mot cible à partir du contexte, et Skip-Gram pour prédire le contexte à partir du mot cible.",
+      "reference_answer": "CBOW prédit le mot cible à partir du contexte, tandis que Skip-Gram prédit le contexte à partir du mot cible."
+    },
+    {
+      "question": "Quelle est l'architecture du modèle Skip-Gram ?",
+      "retrieved_contexts": [
+        "Skip-Gram\nEntrée : mot cible mi\nSortie : contexte C = {mi−d/2, . . . , mi−1, mi+1, . . . , mi+d/2}\nArchitecture :\nCouche d’entrée : vecteur one-hot du mot cible ({0, 1}|V |)\nCouche cachée : embedding du mot cible\nCouche de sortie : softmax sur le vocabulaire pour prédire les mots du contexte\n({0, 1}d×|V |)"
+      ],
+      "generated_answer": "Skip-Gram prend en entrée un vecteur one-hot du mot cible, passe par une couche cachée contenant l'embedding du mot cible, et utilise une couche de sortie softmax pour prédire le contexte.",
+      "reference_answer": "Une couche d'entrée avec le vecteur one-hot du mot cible, une couche cachée avec son embedding, et une couche de sortie softmax pour prédire les mots du contexte."
+    },
+    {
+      "question": "Comment les modèles génératifs diffèrent-ils des modèles discriminatifs ?",
+      "retrieved_contexts": [
+        "Generative AI models can be trained on vast amounts of data and then they can generate new examples from scratch using \npatterns in that data. This generative process is different from discriminative models, which are trained to predict the class \nor label of a given example."
+      ],
+      "generated_answer": "Les modèles génératifs sont entraînés sur de vastes données pour créer de nouveaux exemples à partir de motifs, tandis que les modèles discriminatifs prédisent la classe ou l'étiquette d'un exemple donné.",
+      "reference_answer": "Les modèles génératifs créent de nouveaux exemples à partir de motifs de données, contrairement aux modèles discriminatifs qui prédisent la classe ou l'étiquette d'un exemple."
+    },
+    {
+      "question": "Qu'est-ce qu'un modèle Transformer et que permet son architecture ?",
+      "retrieved_contexts": [
+        "• A transformer model is a deep learning model that learns context and thus meaning by tracking relationships in \nsequential data (text, image, sound, video, etc.). \n• The Transformer architecture (Vaswani et al., 2017) has revolutionized the learning paradigm across a wide range of \nsupervised learning tasks... Among its notable benefits, the transformer architecture enables modeling long \ndependencies and has excellent scalability (Khan et al., 2022)."
+      ],
+      "generated_answer": "Un modèle Transformer est un modèle d'apprentissage profond qui apprend le contexte en suivant les relations dans des données séquentielles. Son architecture permet de modéliser de longues dépendances et offre une excellente scalabilité.",
+      "reference_answer": "C'est un modèle d'apprentissage profond qui apprend le contexte en suivant les relations dans les données séquentielles, permettant de modéliser de longues dépendances avec une excellente scalabilité."
+    },
+    {
+      "question": "Quelles sont les deux propriétés distinctes et uniques des foundation models ?",
+      "retrieved_contexts": [
+        "Foundation models have two distinct and unique properties:\n• Emergence – Transformer models that qualify as foundation models can perform tasks they were not trained for. They are large models trained on \nsupercomputers. They are not trained to learn specific tasks like many other models. Foundation models learn how to understand sequences.\n• Homogenization – The same model can be used across many domains with the same fundamental architecture."
+      ],
+      "generated_answer": "L'émergence (la capacité à accomplir des tâches pour lesquelles ils n'ont pas été entraînés) et l'homogénéisation (l'utilisation du même modèle dans de nombreux domaines avec la même architecture).",
+      "reference_answer": "L'émergence (effectuer des tâches non entraînées) et l'homogénéisation (utiliser le même modèle dans de nombreux domaines)."
+    },
+    {
+      "question": "Quels sont les avantages des vecteurs denses de Word2Vec selon le texte ?",
+      "retrieved_contexts": [
+        "Word2Vec (2013)\n3 / 3\nAvantages, inconvénients\n✓Vecteurs denses de faible dimension (100-300)\n✓Petits réseaux de neurones (une seule couche cachée)\n✓Capturent des similarités sémantiques entre mots"
+      ],
+      "generated_answer": "Word2Vec offre des vecteurs denses de faible dimension (100-300), utilise de petits réseaux de neurones à une seule couche cachée et capture les similarités sémantiques entre les mots.",
+      "reference_answer": "Les avantages de Word2Vec incluent des vecteurs denses de faible dimension (100-300), de petits réseaux de neurones avec une seule couche cachée, et sa capacité à capturer des similarités sémantiques entre mots."
+    },
+    {
+      "question": "Quel est le principal inconvénient des embeddings de Word2Vec concernant les homonymes ?",
+      "retrieved_contexts": [
+        "✗Embeddings fixes, mauvaise prise en compte des homonymes :\n« Il a ouvert la porte » vs « Il a ouvert un compte bancaire »"
+      ],
+      "generated_answer": "Les embeddings de Word2Vec sont fixes, ce qui entraîne une mauvaise prise en compte des homonymes.",
+      "reference_answer": "Word2Vec utilise des embeddings fixes qui prennent mal en compte les homonymes."
+    },
+    {
+      "question": "Pourquoi les Transformers ont-ils été adoptés dans des domaines comme la vision par ordinateur et l'audio ?",
+      "retrieved_contexts": [
+        "Transformer (Vaswani et al., 2017) was originally designed for machine translation but has been widely \nadopted in various fields besides NLP, including computer vision (CV) and audio processing, because of its \nflexible architecture."
+      ],
+      "generated_answer": "Les Transformers ont été adoptés en raison de leur architecture flexible.",
+      "reference_answer": "Ils ont été largement adoptés grâce à leur architecture flexible."
+    },
+    {
+      "question": "Comment l'encodeur et le décodeur fonctionnent-ils dans l'architecture des Transformeurs ?",
+      "retrieved_contexts": [
+        "l’encodeur calcule des représentations dynamiques de mots : des embbeddings statiques aux\nembeddings synamiques\nle décodeur détermine quels peuvent être les tokens le plus probables qui suivent une suite de\ntokens"
+      ],
+      "generated_answer": "L'encodeur calcule des représentations dynamiques de mots en transformant les embeddings statiques en dynamiques, tandis que le décodeur détermine les tokens les plus probables suivant une suite de tokens.",
+      "reference_answer": "L'encodeur calcule des représentations dynamiques de mots (passant d'embeddings statiques à dynamiques) et le décodeur détermine les tokens les plus probables qui suivent une suite de tokens."
+    },
+    {
+      "question": "Qu'est-ce qu'une tête d'attention dans le modèle Transformer ?",
+      "retrieved_contexts": [
+        "Une tête d’attention est un ensemble des réseaux de neurones interconnectés dont les\npoids sont en partie déterminés durant la phase d’apprentissage et en partie fonction des\ncontextes durant la phase d’utilisation"
+      ],
+      "generated_answer": "Une tête d'attention est un ensemble de réseaux de neurones interconnectés dont les poids sont déterminés en partie lors de l'apprentissage et en partie selon les contextes pendant l'utilisation.",
+      "reference_answer": "Il s'agit d'un ensemble de réseaux de neurones interconnectés dont les poids sont déterminés en partie pendant l'apprentissage et en partie par le contexte lors de l'utilisation."
+    },
+    {
+      "question": "Quel problème majeur l'arrivée des transformers a-t-elle éliminé par rapport aux réseaux neuronaux précédents ?",
+      "retrieved_contexts": [
+        "• Before transformers arrived, users had to train neural networks with large, labeled datasets that were costly and time-\nconsuming to produce. Transformers eliminate that need, making available the trillions of images and petabytes of text \ndata on the web and in corporate databases."
+      ],
+      "generated_answer": "Les transformers ont éliminé le besoin d'entraîner des réseaux de neurones avec de grands ensembles de données étiquetées qui étaient coûteux et longs à produire.",
+      "reference_answer": "Ils ont éliminé le besoin d'utiliser de grands ensembles de données étiquetés qui étaient coûteux et longs à produire."
+    },
+    {
+      "question": "Quels modèles les transformers ont-ils remplacés pour diverses tâches depuis leur apparition ?",
+      "retrieved_contexts": [
+        "• Ever since the advent of the transformer, it has replaced convolutional and recurrent neural networks (CNNs and RNNs) \nfor various tasks."
+      ],
+      "generated_answer": "Les transformers ont remplacé les réseaux de neurones convolutionnels et récurrents (CNN et RNN).",
+      "reference_answer": "Ils ont remplacé les réseaux de neurones convolutionnels et récurrents (CNN et RNN)."
+    },
+    {
+      "question": "Quels sont les inconvénients des transformers listés dans le texte ?",
+      "retrieved_contexts": [
+        "Inconvénients\nÉnormément de paramètres à apprendre (plusieurs milliards)\nNécessite donc énormément de données d’apprentissage\nNécessite énormément de puissance de calcul pour l’apprentissage"
+      ],
+      "generated_answer": "Les inconvénients incluent un nombre énorme de paramètres à apprendre (plusieurs milliards), ce qui nécessite énormément de données d'apprentissage et une puissance de calcul considérable.",
+      "reference_answer": "Les inconvénients sont le nombre énorme de paramètres à apprendre (plusieurs milliards), la nécessité de grandes quantités de données et l'exigence d'une puissance de calcul énorme pour l'apprentissage."
+    },
+    {
+      "question": "Donnez des exemples d'applications multimodales des Transformers mentionnés dans le texte.",
+      "retrieved_contexts": [
+        "🐙 Multimodal applications\n• Owing to its flexible architecture, Transformer has also been applied in various multimodal scenarios, e.g., visual \nquestion answering, visual commonsense reasoning, caption generation, speech-to-text translation, text-to-image \ngeneration, Optical character recognition, information extraction from scanned documents, etc."
+      ],
+      "generated_answer": "Il s'agit de la question-réponse visuelle, du raisonnement visuel de bon sens, de la génération de légendes, de la traduction parole-texte, de la génération texte-image, de la reconnaissance optique de caractères et de l'extraction d'informations à partir de documents numérisés.",
+      "reference_answer": "La question-réponse visuelle, le raisonnement visuel de bon sens, la génération de légendes, la traduction parole-texte, la génération texte-image, la reconnaissance optique de caractères et l'extraction d'informations à partir de documents numérisés."
+    },
+    {
+      "question": "Qu'est-ce qu'une couche d'attention selon la description de l'architecture Transformer ?",
+      "retrieved_contexts": [
+        "Encodeur et décodeur sont des suites de couches d’attention\nUne couche d’attention est la concaténation de plusieurs têtes d’attention"
+      ],
+      "generated_answer": "Une couche d'attention est la concaténation de plusieurs têtes d'attention.",
+      "reference_answer": "C'est la concaténation de plusieurs têtes d'attention."
+    },
+    {
+      "question": "Qu'est-ce qu'un LLM selon la définition de décodeur autorégressif ?",
+      "retrieved_contexts": [
+        "LLM = Décodeur auto regressif\nDécodeur : utilisation de la branche décodeur de l’architecture Transformeur\nAuto-regressif : prédits chaque token en fonction des tokens précédents"
+      ],
+      "generated_answer": "Un LLM est un décodeur autorégressif qui utilise la branche décodeur de l'architecture Transformeur et prédit chaque token en fonction des tokens précédents.",
+      "reference_answer": "Un LLM est un décodeur autorégressif utilisant la branche décodeur de l'architecture Transformeur et prédisant chaque token en fonction des tokens précédents."
+    },
+    {
+      "question": "Quelles sont les quatre propriétés qui résument l'écosystème actuel des modèles transformeurs ?",
+      "retrieved_contexts": [
+        "The present ecosystem of transformer models can be summed up with four properties:\n1.\nModel architecture\n...\n2.\nData\n...\n3.\nComputing power\n...\n4.\nPrompt engineering"
+      ],
+      "generated_answer": "Les quatre propriétés sont : l'architecture du modèle, les données, la puissance de calcul et l'ingénierie du prompt.",
+      "reference_answer": "L'écosystème se résume par l'architecture du modèle, les données, la puissance de calcul et l'ingénierie du prompt."
+    },
+    {
+      "question": "Comment fonctionne la tokenisation du texte à l'aide de techniques comme le BPE ?",
+      "retrieved_contexts": [
+        "Tokenisation du texte\nLe texte est transformé en une séquence de tokens (mots ou sous-mots)\nUtilisation de techniques comme BPE (Byte Pair Encoding) pour découper les mots en unités plus petites\nPermet au modèle de comprendre des mots inconnus en analysant leurs sous-unités"
+      ],
+      "generated_answer": "La tokenisation transforme le texte en une séquence de tokens. Des techniques comme le BPE découpent les mots en unités plus petites, permettant de comprendre des mots inconnus grâce à leurs sous-unités.",
+      "reference_answer": "Le texte est transformé en une séquence de tokens. La technique BPE découpe les mots en unités plus petites pour aider le modèle à comprendre les mots inconnus par leurs sous-unités."
+    },
+    {
+      "question": "Donnez un exemple précis de la tokenisation BPE pour le mot 'transformers'.",
+      "retrieved_contexts": [
+        "Exemple de tokenisation\nMot original : \"transformers\"\nTokenisation BPE : \"trans\", \"##form\", \"##ers\""
+      ],
+      "generated_answer": "Pour le mot 'transformers', la tokenisation BPE donne : \"trans\", \"##form\", \"##ers\".",
+      "reference_answer": "La tokenisation BPE du mot \"transformers\" donne \"trans\", \"##form\" et \"##ers\"."
+    },
+    {
+      "question": "Quel est le rôle du mécanisme d'attention multi-têtes dans les modèles ?",
+      "retrieved_contexts": [
+        "Mécanisme d’attention multi-têtes\nChaque token peut prêter attention à d’autres tokens de la\nséquence\nPlusieurs têtes d’attention analysent différents aspects du\ncontexte simultanément\nPermet de capturer des relations à longue distance entre les\ntokens"
+      ],
+      "generated_answer": "Il permet à chaque token de prêter attention à d'autres tokens, plusieurs têtes analysant simultanément différents aspects du contexte pour capturer des relations à longue distance.",
+      "reference_answer": "Il permet à chaque token de prêter attention à d'autres tokens de la séquence. Plusieurs têtes analysent divers aspects du contexte pour capturer des relations à longue distance."
+    },
+    {
+      "question": "Pourquoi utilise-t-on le masquage lors de l'auto-régression pour la prédiction des tokens ?",
+      "retrieved_contexts": [
+        "Auto-régression pour la prédiction des tokens\nLe modèle prédit chaque token un par un en utilisant les tokens précédents\nUtilisation du masquage pour empêcher l’accès aux futurs tokens durant l’entraînement\nGarantit une génération fluide et cohérente du texte"
+      ],
+      "generated_answer": "Le masquage est utilisé pour empêcher l'accès aux futurs tokens durant l'entraînement, ce qui garantit une génération de texte fluide et cohérente.",
+      "reference_answer": "Le masquage est utilisé pour empêcher l'accès aux futurs tokens pendant l'entraînement afin de garantir une génération fluide et cohérente du texte."
+    },
+    {
+      "question": "Qu'est-ce qu'un modèle de fondation (foundation model) selon le document ?",
+      "retrieved_contexts": [
+        "A foundation model is thus a transformer model that has been trained on supercomputers on billions of records of data and billions of parameters. The model can then perform a wide range of tasks with no further fine-tuning. Thus, the scale of foundation models is unique."
+      ],
+      "generated_answer": "C'est un modèle transformeur entraîné sur des superordinateurs avec des milliards d'enregistrements de données et de paramètres, capable d'accomplir de nombreuses tâches sans réglage fin supplémentaire.",
+      "reference_answer": "Un modèle de fondation est un modèle transformeur entraîné sur des superordinateurs avec des milliards de données et de paramètres, pouvant effectuer de nombreuses tâches sans fine-tuning supplémentaire."
+    },
+    {
+      "question": "Comment les grands modèles de langage (LLMs) sont-ils définis dans l'enquête de Wayne Xin Zhao et al. (2023) ?",
+      "retrieved_contexts": [
+        "1. Definition of LLM\n•\nIn (Wayne Xin Zhao et al., 2023), the authors defined an LLM as follows: \n“ Typically, large language models (LLMs) refer to Transformer language models that contain hundreds of billions (or more) of parameters*, which are trained on massive text data (M. Shanahan, 2022), such as GPT-3 (Brown et al, 2020), PaLM (A. Chowdhery et al., 2022), Galactica (R. Taylor et al., 2022), and LLaMA (H. Touvron et al., 2023). LLMs exhibit strong capacities to understand natural language and solve complex tasks (via text generation).”"
+      ],
+      "generated_answer": "Ce sont des modèles de langage Transformeurs contenant des centaines de milliards de paramètres ou plus, entraînés sur des données textuelles massives, avec de fortes capacités de compréhension et de résolution de tâches complexes.",
+      "reference_answer": "Ce sont des modèles de langage Transformeurs contenant des centaines de milliards de paramètres ou plus, entraînés sur des données textuelles massives et dotés de fortes capacités de compréhension du langage."
+    },
+    {
+      "question": "Quelles sont les capacités des LLMs en matière d'interaction et d'application selon le document ?",
+      "retrieved_contexts": [
+        "• These LLMs can understand, learn, and generate text that’s nearly indistinguishable from text produced by humans.\n• LLMs can also engage in interactive conversations, answer questions, summarize dialogs and documents, and provide recommendations. \n• They can power applications across many tasks and industries including creative writing for marketing, summarizing documents for legal, market research for financial, simulating clinical trials for healthcare, and code writing for software development."
+      ],
+      "generated_answer": "Ils peuvent comprendre, apprendre et générer du texte semblable à celui des humains, mener des conversations interactives, répondre à des questions, résumer des documents et alimenter des applications dans divers secteurs.",
+      "reference_answer": "Ils peuvent comprendre et générer du texte quasi humain, converser, répondre à des questions, résumer des documents, donner des recommandations et alimenter des applications dans plusieurs secteurs."
+    },
+    {
+      "question": "Que signifient les paramètres dans le contexte des grands modèles de langage ?",
+      "retrieved_contexts": [
+        "How large is large?\nParameters are the weights the model learned during training, used to predict the next token in the sequence. \"Large\" can refer either to the number of parameters in the model, or sometimes the number of words in the dataset."
+      ],
+      "generated_answer": "Les paramètres sont les poids appris par le modèle pendant l'entraînement, utilisés pour prédire le token suivant dans la séquence.",
+      "reference_answer": "Les paramètres correspondent aux poids appris par le modèle lors de l'entraînement et utilisés pour prédire le token suivant dans la séquence."
+    },
+    {
+      "question": "Qu'est-ce que le pré-entraînement d'un LLM ?",
+      "retrieved_contexts": [
+        "L’entraînement des LLM repose sur plusieurs étapes :\nle pré-entraînement, qui permet au modèle d’apprendre les structures du langage à\npartir d’un immense corpus de textes"
+      ],
+      "generated_answer": "Le pré-entraînement est une étape qui permet au modèle d'apprendre les structures du langage à partir d'un immense corpus de textes.",
+      "reference_answer": "C'est une étape de l'entraînement qui permet au modèle d'apprendre les structures du langage à partir d'un immense corpus de textes."
+    },
+    {
+      "question": "Comment se définit le prompt pour un grand modèle de langage ?",
+      "retrieved_contexts": [
+        "The text that you pass to an LLM is known as a prompt.",
+        "Prompts involve instructions and context passed to a language model to achieve a desired task."
+      ],
+      "generated_answer": "Un prompt est le texte, comprenant des instructions et du contexte, que l'on transmet à un LLM pour accomplir une tâche souhaitée.",
+      "reference_answer": "Le prompt correspond au texte transmis à un LLM, incluant des instructions et du contexte pour réaliser une tâche souhaitée."
+    },
+    {
+      "question": "Quelle est la différence entre le contexte (fenêtre de contexte) et la completion selon le texte ?",
+      "retrieved_contexts": [
+        "The space or memory that is available to the prompt is called the context window and differs from model to model.",
+        "The output of the model is called the completion, and the act of using the model to generate text is known as inference."
+      ],
+      "generated_answer": "La fenêtre de contexte est l'espace ou la mémoire disponible pour le prompt, tandis que la completion est le texte généré et retourné en sortie par le modèle.",
+      "reference_answer": "Le contexte désigne l'espace ou la mémoire disponible pour le prompt, alors que la completion est le texte généré et renvoyé par le modèle."
+    },
+    {
+      "question": "Pourquoi le pré-entraînement utilise-t-il l'apprentissage non supervisé et quel est son objectif principal ?",
+      "retrieved_contexts": [
+        "Pré-entraînement\nApprentissage non supervisé sur de vastes ensembles de données textuelles (livres, articles, pages web)\nObjectif : prédire le prochain token dans une phrase"
+      ],
+      "generated_answer": "Il utilise un apprentissage non supervisé sur de vastes ensembles de données textuelles avec pour objectif de prédire le prochain token dans une phrase.",
+      "reference_answer": "Son objectif principal est de prédire le prochain token dans une phrase en se basant sur un apprentissage non supervisé sur de vastes ensembles de données textuelles."
+    },
+    {
+      "question": "Donnez un exemple concret de pré-entraînement mentionné dans le document.",
+      "retrieved_contexts": [
+        "Exemple de pré-entraînement\nGPT-3 a été entraîné sur un corpus estimé à plus de 500 milliards de tokens\nCoût énergétique : plusieurs milliers de GPU pendant plusieurs semaines"
+      ],
+      "generated_answer": "GPT-3 a été entraîné sur un corpus estimé à plus de 500 milliards de tokens, nécessitant un coût énergétique de plusieurs milliers de GPU pendant plusieurs semaines.",
+      "reference_answer": "GPT-3 a été entraîné sur un corpus d'plus de 500 milliards de tokens avec un coût de plusieurs milliers de GPU pendant plusieurs semaines."
+    },
+    {
+      "question": "Comment les LLM interprètent-ils les données textuelles et qu'est-ce qu'un token ?",
+      "retrieved_contexts": [
+        "LLMs interpret the textual data as tokens. Tokens are words or chunks of characters. For example, the word “pretraining” would be broken down into the tokens “pre” and “training”, whereas common words like “time” and “like” would be a single token."
+      ],
+      "generated_answer": "Les LLM interprètent les données textuelles sous forme de tokens, qui sont des mots ou des morceaux de caractères (par exemple, \"pretraining\" est divisé en \"pre\" et \"training\").",
+      "reference_answer": "Les LLM interprètent les données textuelles comme des tokens, qui sont des mots ou des morceaux de caractères comme \"pre\" et \"training\" pour \"pretraining\"."
+    },
+    {
+      "question": "Quelles sont les trois étapes de fine-tuning présentées dans le document ?",
+      "retrieved_contexts": [
+        "Les étapes de Fine-Tuning\n1 Fine-tuning supervisé :\nObjectif : transformer les LLM en chatbot\n2 Fine-tuning par les préférences :\nObjectif : améliorer la qualité des réponses et vérifié qu’elles sont légales et pas dangereuses\n3 Fine-tuning par le raisonnement\nObjectif : améliorer la capacité du LLM à effectuer des tâches de raisonnement"
+      ],
+      "generated_answer": "Les trois étapes sont le fine-tuning supervisé (pour transformer le LLM en chatbot), le fine-tuning par les préférences (pour améliorer la qualité, la légalité et la sécurité), et le fine-tuning par le raisonnement (pour améliorer les tâches de raisonnement).",
+      "reference_answer": "1. Le fine-tuning supervisé pour transformer le LLM en chatbot, 2. Le fine-tuning par les préférences pour la qualité et la sécurité, 3. Le fine-tuning par le raisonnement pour les tâches logiques."
+    },
+    {
+      "question": "Expliquez comment fonctionne la méthode du fine-tuning par les préférences.",
+      "retrieved_contexts": [
+        "2 Fine-tuning par les préférences :\nObjectif : améliorer la qualité des réponses et vérifié qu’elles sont légales et pas dangereuses\nMéthode : des humains choisissent la meilleur réponse par mi celles proposées"
+      ],
+      "generated_answer": "La méthode consiste à ce que des humains choisissent la meilleure réponse parmi celles proposées afin d'améliorer la qualité des réponses et de vérifier qu'elles sont légales et non dangereuses.",
+      "reference_answer": "Des humains choisissent la meilleure réponse parmi plusieurs propositions afin d'améliorer la qualité et de s'assurer qu'elles sont légales et sans danger."
+    },
+    {
+      "question": "Quels sont les paramètres et le type de modèle pour LLaMA 3 70B ?",
+      "retrieved_contexts": [
+        "Modèle\nParamètres\nVocabulaire (tokens)\nContexte (tokens)\nType\nLLaMA 3 70B (Meta)\n70B\n32K\n8K\nOpen poids"
+      ],
+      "generated_answer": "LLaMA 3 70B (de Meta) possède 70 milliards (70B) de paramètres et est de type \"Open poids\".",
+      "reference_answer": "LLaMA 3 70B possède 70B paramètres et est un modèle de type Open poids."
+    },
+    {
+      "question": "Quel modèle possède la plus grande fenêtre de contexte (en tokens) parmi les exemples du tableau en 2025 ?",
+      "retrieved_contexts": [
+        "Gemini 1.5 Pro (Google DeepMind)\nNon divulgué\n32K\n1M\nPropriétaire"
+      ],
+      "generated_answer": "Gemini 1.5 Pro de Google DeepMind possède la plus grande fenêtre de contexte avec 1 million (1M) de tokens.",
+      "reference_answer": "Il s'agit de Gemini 1.5 Pro avec une fenêtre de contexte de 1M de tokens."
+    },
+    {
+      "question": "Pourquoi utilise-t-on des paramètres d'inférence avec les LLM ?",
+      "retrieved_contexts": [
+        "Les LLM génèrent les tokens en fonction de probabilités.\nLes paramètres d’inférence permettent de contrôler :\nla créativité des réponses,\nla diversité des tokens générés,\nla longueur des réponses,\nla reproductibilité."
+      ],
+      "generated_answer": "Les paramètres d'inférence permettent de contrôler la créativité des réponses, la diversité des tokens générés, la longueur des réponses et la reproductibilité.",
+      "reference_answer": "Les paramètres d'inférence permettent de contrôler la créativité des réponses, la diversité des tokens générés, la longueur des réponses et la reproductibilité."
+    },
+    {
+      "question": "Quel est l'effet d'une température proche de zéro sur les réponses d'un LLM ?",
+      "retrieved_contexts": [
+        "Température (T) contrôle l’aléa dans le choix des tokens :\nT ≈0 : réponses déterministes et stables"
+      ],
+      "generated_answer": "Une température proche de zéro (T ≈ 0) donne des réponses déterministes et stables.",
+      "reference_answer": "Une température proche de zéro (T ≈ 0) permet d'obtenir des réponses déterministes et stables."
+    },
+    {
+      "question": "Comment se compare l'effet d'une température proche de 0 par rapport à une température proche de 1 ?",
+      "retrieved_contexts": [
+        "Température (T) contrôle l’aléa dans le choix des tokens :\nT ≈0 : réponses déterministes et stables\nT ≈1 : réponses plus variées et créatives"
+      ],
+      "generated_answer": "Une température proche de 0 produit des réponses déterministes et stables, tandis qu'une température proche de 1 génère des réponses plus variées et créatives.",
+      "reference_answer": "Une température proche de 0 donne des réponses déterministes et stables, alors qu'une température proche de 1 offre des réponses plus variées et créatives."
+    },
+    {
+      "question": "Qu'est-ce qu'un chatbot selon la définition fournie ?",
+      "retrieved_contexts": [
+        "Un chatbot est une interface logicielle qui permet à un utilisateur d’interagir avec un LLM en\nlangage naturel"
+      ],
+      "generated_answer": "Un chatbot est une interface logicielle permettant à un utilisateur d'interagir avec un LLM en langage naturel.",
+      "reference_answer": "Un chatbot est une interface logicielle qui permet à un utilisateur d'interagir avec un LLM en langage naturel."
+    },
+    {
+      "question": "Quels sont les rôles principaux assurés par un chatbot entre l'utilisateur et le modèle ?",
+      "retrieved_contexts": [
+        "Le chatbot sert d’intermédiaire entre l’utilisateur et le modèle :\nréception et mise en forme des messages\ngestion de l’historique de conversation\nappel éventuel à des outils externes\nconstruction du prompt envoyé au LLM\naffichage et formatage de la réponse"
+      ],
+      "generated_answer": "Il assure la réception et la mise en forme des messages, la gestion de l'historique, l'appel éventuel d'outils externes, la construction du prompt et l'affichage de la réponse.",
+      "reference_answer": "Le chatbot s'occupe de la réception et mise en forme des messages, la gestion de l'historique de conversation, l'appel éventuel à des outils externes, la construction du prompt et l'affichage de la réponse."
+    },
+    {
+      "question": "Pourquoi un prompt bien conçu est-il essentiel lors de l'utilisation d'un LLM ?",
+      "retrieved_contexts": [
+        "Pourquoi le prompt est essentiel ?\nUn prompt bien conçu améliore fortement les résultats\n« Oriente le LLM vers la bonne réponse »\nLimite les erreurs ou hallucinations\nPermet des résultats plus cohérents et ciblés"
+      ],
+      "generated_answer": "Il améliore fortement les résultats, oriente le LLM vers la bonne réponse, limite les erreurs ou hallucinations, et permet des résultats plus cohérents et ciblés.",
+      "reference_answer": "Un prompt bien conçu améliore fortement les résultats, oriente le LLM vers la bonne réponse, limite les erreurs ou hallucinations, et permet d'obtenir des résultats plus cohérents et ciblés."
+    },
+    {
+      "question": "Quels paramètres limitent respectivement le choix des tokens par probabilité et la longueur maximale ?",
+      "retrieved_contexts": [
+        "Top-k limite le choix aux k tokens les plus probables.\nTop-p (nucleus sampling) sélectionne les tokens dont la probabilité cumulée atteint p.\nMax tokens limite la longueur maximale de la réponse générée."
+      ],
+      "generated_answer": "Le paramètre Top-k limite le choix aux k tokens les plus probables et Max tokens limite la longueur maximale de la réponse générée.",
+      "reference_answer": "Top-k limite le choix aux k tokens les plus probables et Max tokens limite la longueur maximale de la réponse générée."
+    },
+    {
+      "question": "Quelle méthode structurée est proposée par Google pour rédiger des prompts efficaces ?",
+      "retrieved_contexts": [
+        "Méthode proposée par Google\nTâche, Contexte, Références, Évaluer, Itérer : une démarche structurée pour rédiger des\nprompts efficaces"
+      ],
+      "generated_answer": "Google propose la démarche suivante : Tâche, Contexte, Références, Évaluer, Itérer.",
+      "reference_answer": "La méthode proposée par Google repose sur : Tâche, Contexte, Références, Évaluer, Itérer."
+    },
+    {
+      "question": "Comment le paramètre Top-p fonctionne-t-il lors de la sélection des tokens ?",
+      "retrieved_contexts": [
+        "Top-p (nucleus sampling) sélectionne les tokens dont la probabilité cumulée atteint p."
+      ],
+      "generated_answer": "Top-p sélectionne les tokens dont la probabilité cumulée atteint p.",
+      "reference_answer": "Top-p sélectionne les tokens dont la probabilité cumulée atteint p."
+    },
+    {
+      "question": "De quelle manière les LLM génèrent-ils les tokens ?",
+      "retrieved_contexts": [
+        "Les LLM génèrent les tokens en fonction de probabilités."
+      ],
+      "generated_answer": "Les LLM génèrent les tokens en fonction de probabilités.",
+      "reference_answer": "Les LLM génèrent les tokens en fonction de probabilités."
+    },
+    {
+      "question": "Quel est le problème posé par un mauvais prompt comme 'Analyse ces retours clients' ?",
+      "retrieved_contexts": [
+        "Mauvais prompt\n« Analyse ces retours clients »\nLe LLM ne sait pas :\nquel format produire\nquel niveau de détail\nquel public\navec quel objectif"
+      ],
+      "generated_answer": "Le LLM ne sait pas quel format produire, quel niveau de détail adopter, pour quel public ni avec quel objectif.",
+      "reference_answer": "Le LLM ne sait pas quel format produire, quel niveau de détail, pour quel public et avec quel objectif."
+    },
+    {
+      "question": "En quoi consiste l'étape 1 de la méthode de bon prompting ?",
+      "retrieved_contexts": [
+        "Étape 1 : Tâche\nDéfinir clairement la tâche\nIndiquer précisément ce que l’on attend du modèle :\nAction attendue : résumer, traduire, corriger, etc\nNiveau de détail ou de complexité souhaité"
+      ],
+      "generated_answer": "L'étape 1 consiste à définir clairement la tâche en indiquant l'action attendue et le niveau de détail ou de complexité souhaité.",
+      "reference_answer": "L'étape 1 consiste à définir clairement la tâche en indiquant précisément l'action attendue et le niveau de détail ou de complexité souhaité."
+    },
+    {
+      "question": "Donnez un exemple de bon prompt pour la première étape concernant l'analyse de retours clients.",
+      "retrieved_contexts": [
+        "Bon prompt\n« Analyse ces retours clients et produis :\n1 les 5 problèmes les plus fréquents\n2 les demandes de fonctionnalités\nrécurrentes,\n3 une estimation de la priorité business\nde chaque sujet. »"
+      ],
+      "generated_answer": "Un bon prompt est : « Analyse ces retours clients et produis : 1 les 5 problèmes les plus fréquents, 2 les demandes de fonctionnalités récurrentes, 3 une estimation de la priorité business de chaque sujet. »",
+      "reference_answer": "Le bon prompt indiqué est : « Analyse ces retours clients et produis : 1 les 5 problèmes les plus fréquents, 2 les demandes de fonctionnalités récurrentes, 3 une estimation de la priorité business de chaque sujet. »"
+    },
+    {
+      "question": "Quel est le rôle de l'étape 2 (Contexte) dans l'utilisation d'un LLM ?",
+      "retrieved_contexts": [
+        "Étape 2 : Contexte\nFournir les informations nécessaires\nAide le modèle à comprendre la situation :\nQui est l’utilisateur cible ?\nQuels sont les objectifs ou contraintes ?\nQuelle est la source ou matière première ?"
+      ],
+      "generated_answer": "L'étape 2 sert à fournir les informations nécessaires pour aider le modèle à comprendre la situation, l'utilisateur cible, les objectifs ou contraintes, et la source.",
+      "reference_answer": "Fournir les informations nécessaires pour aider le modèle à comprendre la situation (utilisateur cible, objectifs, contraintes, source ou matière première)."
+    },
+    {
+      "question": "Quel exemple de contexte est fourni dans le document pour améliorer le prompt d'analyse des retours clients ?",
+      "retrieved_contexts": [
+        "On améliore le prompt\n« Tu es Product Analyst dans une entreprise SaaS B2B.\nLes retours proviennent de clients grands comptes utilisant notre nouvelle fonctionnalité de reporting.\nNotre objectif est d’identifier rapidement :\nles problèmes les plus pénalisants pour les utilisateurs,\nles demandes à fort impact\nles problèmes qui augmentent la perte de clients.\nLe rapport sera présenté au comité produit hebdomadaire. »"
+      ],
+      "generated_answer": "Le contexte indique d'agir en tant que Product Analyst dans une entreprise SaaS B2B, avec des retours de grands comptes sur une fonctionnalité de reporting, pour un rapport destiné au comité produit.",
+      "reference_answer": "Le contexte amélioré précise le rôle de Product Analyst dans une entreprise SaaS B2B, des retours de clients grands comptes sur une fonction de reporting, des objectifs précis et un rapport pour le comité produit hebdomadaire."
+    },
+    {
+      "question": "Pourquoi est-il utile de donner des exemples ou des modèles à l'étape 3 (Références) ?",
+      "retrieved_contexts": [
+        "Étape 3 : Références\nDonner des exemples ou modèles\nPermet d’inspirer le format, le style ou la tonalité :\nExemples de réponses attendues\nFormat ou ton spécifique à adopter"
+      ],
+      "generated_answer": "Cela permet d'inspirer le format, le style ou la tonalité, ainsi que les exemples de réponses attendues et le format spécifique à adopter.",
+      "reference_answer": "Cela permet d'inspirer le format, le style ou la tonalité (exemples de réponses attendues ou format/ton spécifique à adopter)."
+    },
+    {
+      "question": "Quel exemple de référence (modèle de sortie) est présenté pour structurer la réponse du LLM ?",
+      "retrieved_contexts": [
+        "On améliore encore le prompt\n« Voici un exemple de synthèse attendue :\nSujet\nFréquence\nImpact business\nRecommandation\nExport Excel lent\nÉlevée\nFort\nPriorité P1\nVoici maintenant les retours clients à analyser :\n[coller les verbatims] »"
+      ],
+      "generated_answer": "L'exemple de synthèse attendue comprend les colonnes Sujet, Fréquence, Impact business et Recommandation, illustré par 'Export Excel lent', 'Élevée', 'Fort', 'Priorité P1'.",
+      "reference_answer": "Un tableau ou une structure comprenant les champs Sujet, Fréquence, Impact business et Recommandation, illustré par l'exemple 'Export Excel lent', 'Élevée', 'Fort', 'Priorité P1'."
+    },
+    {
+      "question": "Comment une entreprise SaaS reçoit-elle les données dans l'exemple illustratif initial du Product Manager ?",
+      "retrieved_contexts": [
+        "Une entreprise SaaS reçoit des centaines de verbatims clients après le lancement d’une\nnouvelle fonctionnalité. Le Product Manager veut obtenir :\nles problèmes les plus fréquents,\nles demandes récurrentes,\nles priorités d’amélioration."
+      ],
+      "generated_answer": "L'entreprise reçoit des centaines de verbatims clients après le lancement d'une nouvelle fonctionnalité.",
+      "reference_answer": "Elle reçoit des centaines de verbatims clients après le lancement d'une nouvelle fonctionnalité."
+    },
+    {
+      "question": "Quels sont les trois éléments que le Product Manager souhaite obtenir dans l'exemple initial ?",
+      "retrieved_contexts": [
+        "Une entreprise SaaS reçoit des centaines de verbatims clients après le lancement d’une\nnouvelle fonctionnalité. Le Product Manager veut obtenir :\nles problèmes les plus fréquents,\nles demandes récurrentes,\nles priorités d’amélioration."
+      ],
+      "generated_answer": "Il veut obtenir les problèmes les plus fréquents, les demandes récurrentes et les priorités d'amélioration.",
+      "reference_answer": "1. Les problèmes les plus fréquents\n2. Les demandes récurrentes\n3. Les priorités d'amélioration"
+    },
+    {
+      "question": "Quelles sont les trois étapes principales présentées pour maîtriser l'art du bon prompt avec un LLM ?",
+      "retrieved_contexts": [
+        "Étape 1 : Tâche\nDéfinir clairement la tâche",
+        "Étape 2 : Contexte\nFournir les informations nécessaires",
+        "Étape 3 : Références\nDonner des exemples ou modèles"
+      ],
+      "generated_answer": "Les trois étapes sont : 1. Tâche (définir clairement la tâche), 2. Contexte (fournir les informations nécessaires), 3. Références (donner des exemples ou modèles).",
+      "reference_answer": "L'étape 1 (Tâche), l'étape 2 (Contexte) et l'étape 3 (Références)."
+    },
+    {
+      "question": "Quelle est la définition de l'étape 4 dans l'utilisation d'un LLM ?",
+      "retrieved_contexts": [
+        "Utilisation d’un LLM : l’art du bon prompt\nÉtape 4 : Évaluer\nAnalyser le résultat obtenu\nVérifier que la réponse :\nRépond bien à la demande\nRespecte le style et le ton attendus\nEst cohérente, correcte et exploitable"
+      ],
+      "generated_answer": "L'étape 4 consiste à évaluer en analysant le résultat obtenu pour vérifier que la réponse répond à la demande, respecte le style et le ton attendus, et qu'elle est cohérente, correcte et exploitable.",
+      "reference_answer": "L'étape 4 consiste à évaluer en analysant le résultat obtenu afin de vérifier que la réponse répond à la demande, respecte le style et le ton attendus, et est cohérente, correcte et exploitable."
+    },
+    {
+      "question": "Que vérifie spécifiquement le Product Manager lors de l'évaluation d'un LLM ?",
+      "retrieved_contexts": [
+        "Le Product Manager vérifie :\nExactitude : les problèmes mentionnés existent-ils réellement dans les verbatims ?\nCouverture : les sujets importants ont-ils été oubliés ?\nPriorisation : les recommandations sont-elles cohérentes avec les enjeux business ?\nFormat : le tableau est-il directement exploitable en réunion ?"
+      ],
+      "generated_answer": "Le Product Manager vérifie l'exactitude (si les problèmes existent dans les verbatims), la couverture (si des sujets importants ont été oubliés), la priorisation (si les recommandations sont cohérentes avec les enjeux business) et le format (si le tableau est exploitable en réunion).",
+      "reference_answer": "Le Product Manager vérifie l'exactitude des problèmes dans les verbatims, la couverture des sujets importants, la priorisation des recommandations face aux enjeux business, et le format exploitable du tableau en réunion."
+    },
+    {
+      "question": "En quoi consiste l'étape 5 pour l'utilisation d'un LLM ?",
+      "retrieved_contexts": [
+        "Utilisation d’un LLM : l’art du bon prompt\nÉtape 5 : Itérer\nAméliorer le prompt progressivement\nModifier le prompt selon le résultat :\nAjouter des précisions\nChanger le ton ou le style\nFournir de nouveaux exemples"
+      ],
+      "generated_answer": "L'étape 5 consiste à itérer pour améliorer le prompt progressivement en y ajoutant des précisions, en changeant le ton ou le style, ou en fournissant de nouveaux exemples selon le résultat.",
+      "reference_answer": "L'étape 5 consiste à itérer pour améliorer progressivement le prompt en le modifiant selon le résultat, c'est-à-dire en ajoutant des précisions, en changeant le ton ou le style, ou en fournissant de nouveaux exemples."
+    },
+    {
+      "question": "Donnez un exemple concret de problème mathématique utilisé pour illustrer la chaîne de pensée.",
+      "retrieved_contexts": [
+        "Chaine de pensée\nExemple de problème\nProblème de pommes\nLa cafétéria avait 23 pommes. S’ils en ont utilisé 20 pour le déjeuner et en ont acheté 6 de plus, combien de pommes ont-ils maintenant ?"
+      ],
+      "generated_answer": "Un exemple est le problème des pommes : la cafétéria avait 23 pommes, en a utilisé 20 pour le déjeuner et en a acheté 6 de plus. La question est de savoir combien de pommes ils ont maintenant.",
+      "reference_answer": "L'exemple est le problème des pommes où la cafétéria avait 23 pommes, en a utilisé 20 pour le déjeuner et en a acheté 6 de plus."
+    },
+    {
+      "question": "Comment les auteurs catégorisent-ils les LLM selon Wayne Xin Zhao et al. (2023) ?",
+      "retrieved_contexts": [
+        "• There are two types of LLMs:\n▪Base LLMs\n▪Instruction-tuned LLMs\n• To organize their discussion about existing evaluation approaches for assessing the performance \nof LLMs, the authors in (Wayne Xin Zhao et al., 2023) categorized LLMs into three different types: base LLMs (pretrained model checkpoints), fine-tuned LLMs (instruction or alignment fine-tuned model checkpoints), and specialized LLMs (adapted model checkpoints for some specific task or domain)."
+      ],
+      "generated_answer": "Les auteurs les catégorisent en trois types : les base LLMs (checkpoints de modèles pré-entraînés), les fine-tuned LLMs (checkpoints de modèles affinés par instruction ou alignement) et les specialized LLMs (checkpoints adaptés à une tâche ou un domaine spécifique).",
+      "reference_answer": "Les auteurs les classent en trois types : les base LLMs (checkpoints de modèles pré-entraînés), les fine-tuned LLMs (checkpoints de modèles affinés par instruction ou alignement) et les specialized LLMs (checkpoints adaptés pour une tâche ou un domaine spécifique)."
+    },
+    {
+      "question": "Qu'est-ce que le concept de la Chaîne de Pensée (Chain of Thought) et quel est son objectif ?",
+      "retrieved_contexts": [
+        "Chaine de Pensée (Chain of Thought)\nConcept de la Chaine de Pensée\nTechnique pour améliorer les capacités de raisonnement des LLM\nEncourage le modèle à décomposer un problème complexe en étapes plus simples\nPermet une meilleure compréhension et résolution des tâches"
+      ],
+      "generated_answer": "La Chaîne de Pensée est une technique visant à améliorer les capacités de raisonnement des LLM en encourageant le modèle à décomposer un problème complexe en étapes plus simples, permettant ainsi une meilleure compréhension et résolution des tâches.",
+      "reference_answer": "C'est une technique pour améliorer les capacités de raisonnement des LLM qui les encourage à décomposer un problème complexe en étapes plus simples afin de permettre une meilleure compréhension et résolution des tâches."
+    },
+    {
+      "question": "Qui a introduit la Chaîne de Pensée et en quelle année ?",
+      "retrieved_contexts": [
+        "Qui, quand, quels résultats, pour quels LLM\nIntroduit par Google en 2022 : “Chain of Thought Prompting Elicits Reasoning in Large\nLanguage Models”"
+      ],
+      "generated_answer": "La Chaîne de Pensée a été introduite par Google en 2022 avec l'article « Chain of Thought Prompting Elicits Reasoning in Large Language Models ».",
+      "reference_answer": "Elle a été introduite par Google en 2022."
+    },
+    {
+      "question": "Comment fonctionne un Base LLM en termes d'entraînement et de prédiction ?",
+      "retrieved_contexts": [
+        "a. Base LLM\n• A Base LLM has been trained to predict the next word based on text training data, often trained on a large amount of data \nfrom the Internet and other sources to figure out what's the next most likely word to follow.\nFor example, if the prompt is:  “Once upon a time there was a unicorn”, a base LLM may predict the next several words “that \nlived in a magical forest with all unicorn friends.” as a completion."
+      ],
+      "generated_answer": "Un Base LLM est entraîné à prédire le mot suivant sur la base de données textuelles provenant d'Internet et d'autres sources pour déterminer le mot le plus probable à suivre.",
+      "reference_answer": "Il est entraîné à prédire le mot suivant basé sur des données textuelles d'entraînement issues d'Internet et d'autres sources afin de déterminer le mot le plus probable à suivre."
+    },
+    {
+      "question": "Pourquoi la distinction de comportement d'un Base LLM est-elle visible entre un conte et une question ?",
+      "retrieved_contexts": [
+        "For example, if the prompt is:  “Once upon a time there was a unicorn”, a base LLM may predict the next several words “that \nlived in a magical forest with all unicorn friends.” as a completion.\nBut if the prompt is “What is the capital of Japan ?”, then it's possible that the base LLM will complete this with “What is \nJapan's largest city ?”, “ What is Japan's population?”  and so on, because articles on the Internet could quite plausibly be lists \\ouml;f quiz questions about the country of Japan."
+      ],
+      "generated_answer": "Pour un conte, il prédit la suite logique de l'histoire, tandis que pour une question, il peut lister d'autres questions car les articles sur Internet contiennent souvent des listes de questions de quiz similaires.",
+      "reference_answer": "Parce que pour un texte narratif il complète l'histoire, alors que pour une question comme le Japon, il peut lister d'autres questions similaires trouvées dans des listes de quiz sur Internet."
+    },
+    {
+      "question": "Quelles sont les modifications apportées pour itérer efficacement sur un prompt selon le contexte ?",
+      "retrieved_contexts": [
+        "Modifier le prompt selon le résultat :\nAjouter des précisions\nChanger le ton ou le style\nFournir de nouveaux exemples"
+      ],
+      "generated_answer": "Pour itérer, il faut ajouter des précisions, changer le ton ou le style, ou fournir de nouveaux exemples selon le résultat obtenu.",
+      "reference_answer": "On peut modifier le prompt en ajoutant des précisions, en changeant le ton ou le style, ou en fournissant de nouveaux exemples."
+    },
+    {
+      "question": "Qu'est-ce qu'un LLM entraîné spécifiquement pour suivre des instructions ?",
+      "retrieved_contexts": [
+        "b. Instruction-tuned LLM \n• An instruction-tuned LLM has been trained to follow instructions."
+      ],
+      "generated_answer": "Il s'agit d'un LLM configuré et entraîné pour suivre des instructions.",
+      "reference_answer": "Un instruction-tuned LLM est un modèle entraîné spécifiquement pour suivre des consignes."
+    },
+    {
+      "question": "Pourquoi les LLM instruits (instruction-tuned) génèrent-ils moins de textes toxiques que les modèles de base ?",
+      "retrieved_contexts": [
+        "Instruction-tuned LLMs are less likely to output problematic text such as toxic outputs compared to base LLMs because they have been trained to be helpful, honest, and harmless."
+      ],
+      "generated_answer": "Ils sont moins susceptibles de produire du texte problématique car ils sont formés pour être utiles, honnêtes et inoffensifs.",
+      "reference_answer": "Parce qu'ils ont été entraînés pour être utiles, honnêtes et inoffensifs (helpful, honest, and harmless)."
+    },
+    {
+      "question": "Quels sont les principaux constats sur les limites des LLM par rapport à leurs connaissances et leur domaine ?",
+      "retrieved_contexts": [
+        "Constats\nLes LLM ont une connaissance limitée à leur date de coupure\nLes LLM sont pour la plupart généraliste, non spécialisé à un domaine"
+      ],
+      "generated_answer": "Leurs connaissances se limitent à leur date de coupure et ils sont généralement généralistes et non spécialisés.",
+      "reference_answer": "Les LLM ont une connaissance limitée à leur date de coupure et sont majoritairement généralistes et non spécialisés."
+    },
+    {
+      "question": "Comment fonctionnent les principes du RAG pour enrichir les réponses ?",
+      "retrieved_contexts": [
+        "Principes\nEnrichir le prompt avec des passages de documents retrouvés au moment de la requête\nFournir au LLM une connaissance à jour et contextualisée sans réentraîner le modèle tout en pouvant citer les sources"
+      ],
+      "generated_answer": "Le RAG enrichit le prompt avec des passages de documents trouvés lors de la requête afin de fournir des connaissances à jour sans réentraîner le modèle.",
+      "reference_answer": "Il enrichit le prompt avec des passages de documents trouvés au moment de la requête pour fournir des connaissances à jour et contextualisées sans réentraîner le modèle."
+    },
+    {
+      "question": "Quelles sont les caractéristiques techniques de GPT-3 lors de sa sortie en mai 2020 ?",
+      "retrieved_contexts": [
+        "•\nGPT-3 was released in May 2020. At the time, the model was \nthe largest publicly available, trained on 300 billion tokens \n(word fragments), with a final size of 175 billion parameters."
+      ],
+      "generated_answer": "GPT-3 a été entraîné sur 300 milliards de tokens avec une taille finale de 175 milliards de paramètres.",
+      "reference_answer": "Il a été entraîné sur 300 milliards de tokens avec une taille finale de 175 milliards de paramètres, étant le plus grand modèle public à l'époque."
+    },
+    {
+      "question": "Comment se positionne le modèle ChatGPT par rapport à GPT-3.5 ?",
+      "retrieved_contexts": [
+        "•\nChatGPT (Nov/2022)\nChatGPT is based on GPT-3.5, but works within even stricter \nguardrails, an early prototype of AI alignment with human values \nby forcing it to comply with many rules."
+      ],
+      "generated_answer": "ChatGPT est basé sur GPT-3.5 mais fonctionne avec des barrières de sécurité plus strictes.",
+      "reference_answer": "ChatGPT est basé sur GPT-3.5 tout en fonctionnant avec des barrières de sécurité encore plus strictes pour se conformer à de nombreuses règles."
+    },
+    {
+      "question": "Quels sont les composants clés d'un système RAG ?",
+      "retrieved_contexts": [
+        "Composants clés\nBase de connaissances : documents, articles, FAQ, etc.\nMoteur de recherche : indexation et récupération des informations pertinentes\nLLM : génération de réponses en utilisant les informations récupérées"
+      ],
+      "generated_answer": "Les composants clés sont une base de connaissances, un moteur de recherche et un LLM.",
+      "reference_answer": "Une base de connaissances, un moteur de recherche et un LLM."
+    },
+    {
+      "question": "Quelles sont les deux phases principales du processus d'un système RAG ?",
+      "retrieved_contexts": [
+        "Processus\n1 Phase d’indexation\nDécouper les documents en segments (chunks)\nCalculer des embeddings et indexer dans une base vectorielle\n2 Phase de requête\nRechercher les segments pertinents pour une question\nConstruire un prompt avec ces segments et la question de l’utilisateur\nGénérer une réponse et citer les sources"
+      ],
+      "generated_answer": "La phase d'indexation et la phase de requête.",
+      "reference_answer": "La phase d'indexation et la phase de requête."
+    },
+    {
+      "question": "Quelles fonctionnalités sont possibles en utilisant NotebookLM en 2025 ?",
+      "retrieved_contexts": [
+        "Il est possible (en 2025) en utilisant tout ou partie de la base de connaissances de :\nde poser des questions ⇒réponses avec citations\nde générer des résumés (audio ou vidéo)\nde générer des exercices (quizz, flashcard)\nde générer des rapports ou des présentations"
+      ],
+      "generated_answer": "Il est possible de poser des questions avec citations, générer des résumés, des exercices, ainsi que des rapports ou des présentations.",
+      "reference_answer": "Poser des questions avec citations, générer des résumés, créer des exercices (quizz, flashcard), et produire des rapports ou des présentations."
+    },
+    {
+      "question": "Comment le modèle Sparrow de DeepMind est-il relié au modèle Chinchilla ?",
+      "retrieved_contexts": [
+        "DeepMind’s Sparrow dialogue model is a fine-tuned version of DeepMind’s Chinchilla model."
+      ],
+      "generated_answer": "Sparrow est une version fine-tunée du modèle Chinchilla de DeepMind.",
+      "reference_answer": "Le modèle de dialogue Sparrow de DeepMind est une version fine-tunée de son modèle Chinchilla."
+    },
+    {
+      "question": "Qu'est-ce qu'un prompt selon le texte ?",
+      "retrieved_contexts": [
+        "• Prompt:\nPrompts involve instructions and context passed to a language model to achieve a desired task.\nWhen you're writing prompts, the main thing to keep in mind is that an LLM is trying to predict which text \nshould come next, so including things such as instructions and examples provides context that helps the model \npredict the best possible completion."
+      ],
+      "generated_answer": "Un prompt implique des instructions et du contexte transmis à un modèle de langage pour accomplir une tâche souhaitée.",
+      "reference_answer": "Un prompt consiste en des instructions et un contexte transmis à un modèle de langage pour réaliser une tâche souhaitée."
+    },
+    {
+      "question": "Comment le modèle BERT traite-t-il un mot qui n'appartient pas à son vocabulaire de 30K tokens ?",
+      "retrieved_contexts": [
+        "The size of the BERT vocabulary is 30K tokens. If a word belongs to these 30K tokens, then we use it \nas-token. Otherwise, we split the word into subwords and check whether the subword belongs to \nthese 30K tokens. We keep splitting and check the subwords with these 30K tokens in the \nvocabulary until we reach the individual characters."
+      ],
+      "generated_answer": "Le mot est divisé en sous-mots, et ces sous-mots sont vérifiés par rapport au vocabulaire jusqu'à atteindre les caractères individuels.",
+      "reference_answer": "Il divise le mot en sous-mots et vérifie s'ils appartiennent au vocabulaire, en continuant jusqu'à atteindre les caractères individuels."
+    },
+    {
+      "question": "Quelle est la taille du vocabulaire de tokens du modèle GPT-2 ?",
+      "retrieved_contexts": [
+        "▪GPT-2 model is trained with 50,257 tokens (total vocabulary size)."
+      ],
+      "generated_answer": "Le modèle GPT-2 a une taille totale de vocabulaire de 50 257 tokens.",
+      "reference_answer": "Le modèle GPT-2 possède une taille de vocabulaire totale de 50 257 tokens."
+    },
+    {
+      "question": "Qu'est-ce que l'ingénierie des prompts (prompt engineering) ?",
+      "retrieved_contexts": [
+        "• Prompt engineering: \nPrompt engineering is the practice of developing and optimizing prompts to efficiently use language models for \na variety of applications."
+      ],
+      "generated_answer": "C'est la pratique qui consiste à développer et optimiser des prompts pour utiliser efficacement les modèles de langage dans diverses applications.",
+      "reference_answer": "C'est la pratique consistant à développer et optimiser des prompts pour utiliser efficacement les modèles de langage pour diverses applications."
+    },
+    {
+      "question": "Quels sont les risques liés aux biais et à l'éthique dans les LLM ?",
+      "retrieved_contexts": [
+        "Biais et Éthique\nL’entraînement sur des données biaisées peut entraîner des réponses discriminatoires\nPossibilité de renforcer des stéréotypes sociaux ou culturels\nBesoin de supervision humaine pour éviter des dérives"
+      ],
+      "generated_answer": "L'entraînement sur des données biaisées peut provoquer des réponses discriminatoires, renforcer des stéréotypes sociaux ou culturels, et nécessite une supervision humaine pour éviter les dérives.",
+      "reference_answer": "L'entraînement sur des données biaisées peut mener à des réponses discriminatoires et renforcer des stéréotypes sociaux ou culturels, nécessitant une supervision humaine."
+    },
+    {
+      "question": "Pourquoi l'entraînement des LLM engendre-t-il un impact environnemental significatif ?",
+      "retrieved_contexts": [
+        "Coût Computationnel et Impact Environnemental\nEntraînement nécessitant des milliers de GPU/TPU pendant plusieurs semaines\nEmpreinte carbone significative due à la consommation énergétique élevée"
+      ],
+      "generated_answer": "Parce qu'il nécessite des milliers de GPU ou TPU pendant plusieurs semaines, ce qui entraîne une consommation énergétique élevée et une empreinte carbone significative.",
+      "reference_answer": "Parce que l'entraînement nécessite des milliers de GPU ou TPU pendant plusieurs semaines, ce qui génère une consommation énergétique élevée."
+    },
+    {
+      "question": "Qu'est-ce que la bibliothèque tiktoken ?",
+      "retrieved_contexts": [
+        "b. Tokens\nExample 2: tiktoken library\ntiktoken is a fast BPE (Byte pair encoding) tokeniser for use with OpenAI's models."
+      ],
+      "generated_answer": "C'est un tokeniseur rapide BPE (Byte pair encoding) destiné à être utilisé avec les modèles d'OpenAI.",
+      "reference_answer": "Il s'agit d'un tokeniseur rapide BPE (Byte pair encoding) conçu pour être utilisé avec les modèles d'OpenAI."
+    },
+    {
+      "question": "Quelles sont les caractéristiques des futurs développements concernant les IA multimodales ?",
+      "retrieved_contexts": [
+        "Développement des IA Multimodales\nCapacité d’analyse et de génération de texte, d’images, de vidéos et de sons combinés\nFusion entre LLM et reconnaissance d’images pour améliorer l’interaction\nUtilisation dans des applications comme la réalité augmentée et virtuelle"
+      ],
+      "generated_answer": "Elles offrent une capacité d'analyse et de génération combinée de texte, d'images, de vidéos et de sons, une fusion entre LLM et reconnaissance d'images, ainsi qu'une utilisation dans la réalité augmentée et virtuelle.",
+      "reference_answer": "Elles combinent l'analyse et la génération de texte, d'images, de vidéos et de sons, intègrent la fusion entre LLM et reconnaissance d'images, et sont utilisées en réalité augmentée et virtuelle."
+    },
+    {
+      "question": "Comment le vocabulaire des tokens de l'IA21 Labs Jurassic-1 se compare-t-il à celui de GPT-1 ?",
+      "retrieved_contexts": [
+        "Each LLM has a vocabulary of tokens:\n▪AI21 Labs’ Jurassic-1 language model has a token vocabulary of 250,000.\n▪GPT-1 model is trained on data with vocabulary size: 40478 tokens."
+      ],
+      "generated_answer": "Le modèle Jurassic-1 d'AI21 Labs possède un vocabulaire de 250 000 tokens, tandis que le modèle GPT-1 a une taille de vocabulaire de 40 478 tokens.",
+      "reference_answer": "Le modèle Jurassic-1 d'AI21 Labs a un vocabulaire de 250 000 tokens, alors que le modèle GPT-1 possède une taille de vocabulaire de 40 478 tokens."
+    },
+    {
+      "question": "Quels problèmes légaux et de sécurité sont associés aux LLM ?",
+      "retrieved_contexts": [
+        "Problèmes Légaux et Sécurité\nProtection des données personnelles et conformité aux régulations (RGPD, etc.)\nRisque d’utilisation malveillante (fraude, deepfakes, etc.)\nAttribution et droit d’auteur : Qui est propriétaire du contenu généré ?"
+      ],
+      "generated_answer": "Les problèmes incluent la protection des données personnelles et la conformité au RGPD, le risque d'utilisation malveillante comme la fraude et les deepfakes, ainsi que des questions d'attribution et de droit d'auteur.",
+      "reference_answer": "Ils incluent la protection des données personnelles, les risques d'utilisation malveillante (fraude, deepfakes) et les questions d'attribution et de droit d'auteur."
     }
   ]
 }
