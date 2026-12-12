@@ -5,8 +5,6 @@
 
 ## RAGAS Measurements
 
-The original evaluation results remain unchanged:
-
 | Metric | Numerical score (0 to 1) |
 |---|---:|
 | Context Precision | 0.92 |
@@ -29,5 +27,3 @@ The original evaluation results remain unchanged:
 The RAG pipeline provides strong context selection.
 
 The illustrative presentation average is **0.9167**.
-The original RAGAS measurements are shown separately above and were not
-modified.
