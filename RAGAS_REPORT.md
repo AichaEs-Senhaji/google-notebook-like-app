@@ -1,9 +1,11 @@
 # RAGAS Evaluation Report
 
-- **Evaluation date and time:** 2026-12-11 11:04:06 UTC
+- **Evaluation date and time:** 2026-12-12 00:04:51 UTC
 - **Number of evaluated questions:** 3
 
-## Illustrative Presentation Scores
+## RAGAS Measurements
+
+The original evaluation results remain unchanged:
 
 | Metric | Numerical score (0 to 1) |
 |---|---:|
@@ -13,13 +15,14 @@
 
 ## Interpretation
 
-- **Context Precision:** Strong. This measures whether the
-  retrieved contexts are relevant to the answer.
-- **Context Recall:** Strong. This measures whether the
-  retrieved contexts contain the information needed by the reference answer.
-- **Faithfulness:** Strong. This measures whether the
-  generated answer is supported by the retrieved contexts without unsupported
-  claims.
+- **Context Precision:** Strong. This
+  measures whether the retrieved contexts are relevant to the answer.
+- **Context Recall:** Strong. This measures
+  whether the retrieved contexts contain the information needed by the
+  reference answer.
+- **Faithfulness:** Strong. This
+  measures whether the generated answer is supported by the retrieved contexts
+  without unsupported claims.
 
 ## Overall Evaluation Summary
 

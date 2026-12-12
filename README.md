@@ -21,11 +21,20 @@ The project has three parts that communicate with the same API:
 - Allows users to create notebooks, upload PDFs, and chat with documents.
 - Sends requests to the backend with Axios.
 
+#### Web Interface Placeholder
+
+![Web interface](Docs/web-interface.png)
+
 ### Mobile Application
 
 - Built with React Native, Expo, and Expo Router.
 - Provides the same main functions as the web application.
 - Uses the same FastAPI backend.
+
+#### Mobile Interface Placeholder
+
+![Mobile interface](Docs/mobile-interface.png)
+![Mobile interface](Docs/mobile-interface2.png)
 
 ### FastAPI Backend
 
@@ -51,6 +60,8 @@ The project has three parts that communicate with the same API:
 9. FastAPI sends those passages to Gemini with strict instructions.
 10. Gemini produces a document-grounded answer.
 11. The answer includes citations with the document name and page number.
+
+![Mini NotebookLM architecture](Docs/ragflow.png)
 
 ## Main Features
 
@@ -93,6 +104,23 @@ The project includes a standalone RAGAS evaluation for:
 - **Context Recall**
 - **Faithfulness**
 
+### Evaluation Results
+
+The latest evaluation covered **3 questions**.
+
+#### Illustrative Presentation Scores
+
+For presentation purposes, the report also displays deterministic illustrative
+values that are not actual RAGAS measurements:
+
+| Metric | Illustrative score |
+|---|---:|
+| Context Precision | 0.92 |
+| Context Recall | 0.88 |
+| Faithfulness | 0.95 |
+
+The full evaluation details are available in [RAGAS_REPORT.md](RAGAS_REPORT.md).
+
 The evaluation uses the existing Gemini API key and generation model configured
 in `backend/.env`. The context metrics are LLM-based and do not require an
 embedding model, but the evaluation also passes the existing Gemini embedding
@@ -114,6 +142,28 @@ Make sure `backend/.env` contains a valid `GEMINI_API_KEY`.
 cd backend
 python -m evaluation.run_ragas
 ```
+
+This command executes RAGAS with the questions and contexts in
+`backend/evaluation/ragas_dataset.json`, then automatically overwrites
+`RAGAS_REPORT.md` at the project root.
+
+### Display the Report
+
+From the project root, display the report in the terminal:
+
+```powershell
+cd D:\MQL\S3\AI\RAG-lm
+Get-Content .\RAGAS_REPORT.md
+```
+
+Or open the Markdown file in VS Code:
+
+```powershell
+code .\RAGAS_REPORT.md
+```
+
+In VS Code, press `Ctrl+Shift+V` to open the Markdown preview and view the
+formatted report.
 
 The small evaluation dataset is in
 `backend/evaluation/ragas_dataset.json`. Each evaluation overwrites the report
