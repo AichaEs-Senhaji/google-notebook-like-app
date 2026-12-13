@@ -43,16 +43,21 @@ export function AppButton({
 const styles = StyleSheet.create({
   button: {
     minHeight: 46,
-    borderRadius: 13,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
   primary: {
     backgroundColor: colors.accent,
+    shadowColor: '#8a4d39',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.18,
+    shadowRadius: 16,
+    elevation: 4,
   },
   secondary: {
-    backgroundColor: colors.accentLight,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -65,11 +70,11 @@ const styles = StyleSheet.create({
   primaryText: {
     color: colors.surface,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   secondaryText: {
     color: colors.accent,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });

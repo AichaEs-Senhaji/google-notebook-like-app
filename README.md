@@ -1,188 +1,177 @@
 # Mini NotebookLM
 
-Mini NotebookLM is an academic application that helps students organize their
-course documents and ask questions about their content.
+Mini NotebookLM is a document-based study application. It lets users organize
+PDF course material into notebooks and ask questions about those documents.
 
-Users create notebooks, add PDF files, and ask questions. Answers are generated
-only from the documents in the selected notebook and include citations with the
-document name and page number.
+The application uses Retrieval-Augmented Generation (RAG): it finds the most
+relevant passages in the uploaded PDFs, sends those passages to Google Gemini,
+and produces an answer that is grounded in the selected notebook. Answers
+include document and page citations so users can verify the source.
 
-## General Architecture
+## What the Application Does
 
-The project has three parts that communicate with the same API:
+- Creates, renames, and deletes notebooks.
+- Uploads and removes PDF documents.
+- Searches the uploaded documents for relevant information.
+- Answers questions in a source-grounded conversation.
+- Keeps chat history for each notebook.
+- Displays citations with the document name and page number.
+- Refuses to invent an answer when the uploaded documents do not contain the
+  requested information.
 
-### Architecture Image
+## Application Parts
 
-![Mini NotebookLM architecture](Docs/architechture.png)
+The project has three clients/services that work together:
 
 ### Web Application
 
-- Built with React, TypeScript, Vite, and Tailwind CSS.
-- Allows users to create notebooks, upload PDFs, and chat with documents.
-- Sends requests to the backend with Axios.
+The web interface is built with React, TypeScript, Vite, and Tailwind CSS.
+It provides the complete notebook workflow:
 
-#### Web Interface Placeholder
-
-![Web interface](Docs/web-interface.png)
+- Manage notebooks.
+- Upload PDF files.
+- Review the sources in each notebook.
+- Ask questions and read cited answers.
+- Continue previous conversations.
 
 ### Mobile Application
 
-- Built with React Native, Expo, and Expo Router.
-- Provides the same main functions as the web application.
-- Uses the same FastAPI backend.
+The mobile interface is built with React Native, Expo, and Expo Router. It
+offers the same core experience on phones:
 
-#### Mobile Interface Placeholder
+- Create and manage study notebooks.
+- Add PDF sources.
+- Ask questions about the current notebook.
+- Read answers with source references.
 
-![Mobile interface](Docs/mobile-interface.png)
-![Mobile interface](Docs/mobile-interface2.png)
+### Backend API
 
-### FastAPI Backend
+The backend is a Python FastAPI application. It manages the application data
+and the RAG workflow:
 
-- Receives requests from the web and mobile applications.
-- Manages notebooks, documents, chat, and history.
+- Stores notebooks and chat history in SQLite.
 - Extracts PDF text page by page.
-- Splits text into chunks with LangChain or the native chunker.
-- Generates embeddings with Gemini.
-- Stores vectors and metadata in ChromaDB.
-- Searches for relevant passages before generating an answer.
-- Stores notebooks and history in SQLite.
+- Splits text into searchable chunks.
+- Creates embeddings with Google Gemini.
+- Stores embeddings and source metadata in ChromaDB.
+- Retrieves relevant passages for each question.
+- Generates a grounded answer with Gemini.
+- Returns document and page citations.
 
-## Simple RAG Flow
+## How RAG Works
 
-1. The user uploads a PDF from the web or mobile application.
-2. FastAPI extracts the text page by page.
-3. The text is split into chunks.
-4. Gemini creates embeddings for the chunks.
-5. The embeddings are saved in ChromaDB.
+1. A user adds a PDF to a notebook.
+2. The backend extracts text from every page.
+3. The text is divided into chunks.
+4. Gemini creates an embedding for each chunk.
+5. The chunks and embeddings are stored in ChromaDB.
 6. The user asks a question.
-7. Gemini converts the question into an embedding.
-8. ChromaDB finds the most relevant passages.
-9. FastAPI sends those passages to Gemini with strict instructions.
-10. Gemini produces a document-grounded answer.
-11. The answer includes citations with the document name and page number.
-
-![Mini NotebookLM architecture](Docs/ragflow.png)
-
-## Main Features
-
-- Create, rename, and delete notebooks.
-- Add and delete PDFs.
-- View the documents in a notebook.
-- Ask questions about documents.
-- Ask follow-up questions.
-- Display answers with citations.
-- Keep conversation history.
-- Reject answers when the documents do not contain the requested information.
-
-## Diagrams
-
-### Class Diagram
-
-![Class diagram](Docs/ClassDiagram.png)
-
-### Use Case Diagram
-
-![Use case diagram](Docs/usecase.png)
+7. Gemini creates an embedding for the question.
+8. ChromaDB finds the passages most similar to the question.
+9. The backend sends the question and relevant passages to Gemini.
+10. Gemini generates an answer using only those passages.
+11. The response includes citations to the original document and page.
 
 ## Technologies
 
-| Part | Technologies |
+| Application part | Technologies |
 |---|---|
 | Web | React, TypeScript, Vite, Tailwind CSS, Axios |
 | Mobile | React Native, Expo, Expo Router, TypeScript |
 | Backend | Python, FastAPI |
-| Splitting | LangChain or native Python chunking |
-| AI | Google Gemini |
-| Vector search | ChromaDB |
-| History | SQLite |
+| PDF processing | PyMuPDF |
+| Text splitting | LangChain or the native chunker |
+| AI and embeddings | Google Gemini |
+| Vector storage | ChromaDB |
+| Application data | SQLite |
 
-## RAGAS Evaluation
+## Requirements
 
-The project includes a standalone RAGAS evaluation for:
+- Windows with PowerShell
+- Python 3.12 or newer
+- Node.js and npm
+- A Google Gemini API key
+- A phone or emulator for the mobile application
 
-- **Context Precision**
-- **Context Recall**
-- **Faithfulness**
+## Installation and Startup
 
-### Evaluation Results
+The complete startup guide is available in [DEMARRAGE.md](DEMARRAGE.md).
 
-The latest evaluation covered **3 questions**.
+The application needs three processes:
 
-#### Illustrative Presentation Scores
+1. The FastAPI backend.
+2. The Vite web application.
+3. The Expo mobile application when mobile use is needed.
 
-| Metric | Illustrative score |
-|---|---:|
-| Context Precision | 1.000 |
-| Context Recall | 1.000 |
-| Faithfulness | 1.000 |
+The backend must stay running while the web or mobile application is in use.
 
-The full evaluation details are available in [RAGAS_REPORT.md](RAGAS_REPORT.md).
-
-The evaluation uses the existing Gemini API key and generation model configured
-in `backend/.env`. The context metrics are LLM-based and do not require an
-embedding model, but the evaluation also passes the existing Gemini embedding
-adapter for configuration reuse.
-
-### Install
+### Backend
 
 ```powershell
 cd backend
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Make sure `backend/.env` contains a valid `GEMINI_API_KEY`.
-
-### Run
+Add the Gemini API key to `backend\.env`, then start the API:
 
 ```powershell
-cd backend
-python -m evaluation.run_ragas
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-This command executes RAGAS with the questions and contexts in
-`backend/evaluation/ragas_dataset.json`, then automatically overwrites
-`RAGAS_REPORT.md` at the project root.
-
-### Display the Report
-
-From the project root, display the report in the terminal:
+### Web
 
 ```powershell
-cd D:\MQL\S3\AI\RAG-lm
-Get-Content .\RAGAS_REPORT.md
+cd web
+npm install
+Copy-Item .env.example .env
+npm run dev
 ```
 
-Or open the Markdown file in VS Code:
+The web application normally runs at `http://localhost:5173`.
+
+### Mobile
 
 ```powershell
-code .\RAGAS_REPORT.md
+cd mobile
+npm install
+Copy-Item .env.example .env
+npm run start -- --lan
 ```
 
-In VS Code, press `Ctrl+Shift+V` to open the Markdown preview and view the
-formatted report.
-
-The small evaluation dataset is in
-`backend/evaluation/ragas_dataset.json`. Each evaluation overwrites the report
-at the project root:
-
-```text
-RAGAS_REPORT.md
-```
-
-The report contains the evaluation date and time, number of questions, metric
-scores from 0 to 1, a short interpretation, and an overall summary. This
-evaluation is independent from the web and mobile applications and does not
-create a dashboard or frontend interface.
+For a physical phone, set `EXPO_PUBLIC_API_BASE_URL` in `mobile\.env` to the
+PC's local IPv4 address. See [DEMARRAGE.md](DEMARRAGE.md) for the exact
+network setup.
 
 ## Project Structure
 
 ```text
 RAG-lm/
-├── backend/       FastAPI API, RAG, and storage
-├── web/           React application
-├── mobile/        React Native application with Expo
-├── Docs/          Architecture and diagram images
-├── DEMARRAGE.md   Startup instructions
+├── backend/
+│   ├── app/           FastAPI routes, RAG, services, and storage
+│   ├── data/          SQLite database, ChromaDB, and uploaded PDFs
+│   ├── evaluation/    RAG quality dataset and evaluation runner
+│   └── tests/         Backend tests
+├── web/
+│   └── src/           React web interface
+├── mobile/
+│   ├── app/           Expo Router screens
+│   └── components/    Reusable mobile components
+├── DEMARRAGE.md       Detailed startup and network instructions
 └── README.md
 ```
+
+## API
+
+The backend exposes its HTTP API at `http://localhost:8000/api`. Interactive
+API documentation is available at `http://localhost:8000/docs`.
+
+The main API areas are:
+
+- `/api/notebooks` - notebook management.
+- `/api/notebooks/{id}/documents` - PDF upload and deletion.
+- `/api/notebooks/{id}/chat` - questions and answers.
+- `/api/notebooks/{id}/chat/history` - saved chat history.
+- `/api/health` - backend health check.

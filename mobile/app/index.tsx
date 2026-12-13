@@ -80,7 +80,7 @@ export default function NotebookListScreen() {
   const saveNotebook = async () => {
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError('Enter a name for this notebook.');
+      setError('Give this study room a title.');
       return;
     }
     setSaving(true);
@@ -102,8 +102,8 @@ export default function NotebookListScreen() {
 
   const confirmDelete = (notebook: Notebook) => {
     Alert.alert(
-      'Delete notebook?',
-      `This will permanently delete "${notebook.name}" and its sources.`,
+      'Delete this study room?',
+      `This permanently removes "${notebook.name}" and its source trail.`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -141,20 +141,20 @@ export default function NotebookListScreen() {
       >
         <View style={styles.header}>
           <View style={styles.brand}>
-            <Text style={styles.eyebrow}>YOUR STUDY SPACE</Text>
-            <Text style={styles.title}>Notebooks</Text>
+              <Text style={styles.eyebrow}>MARGIN · STUDY DESK</Text>
+              <Text style={styles.title}>Your learning library</Text>
           </View>
           <Text style={styles.subtitle}>
-            Keep course material together and ask questions grounded in your
-            sources.
+            Turn your PDFs into a conversation, with every answer tied back
+            to the page.
           </Text>
         </View>
 
         {error ? <Notice message={error} /> : null}
-        <AppButton label="＋  New notebook" onPress={startCreate} />
+        <AppButton label="+ Create a study room" onPress={startCreate} />
 
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>Your library</Text>
+          <Text style={styles.sectionTitle}>Study rooms</Text>
           <Text style={styles.count}>{notebooks.length}</Text>
         </View>
 
@@ -166,10 +166,10 @@ export default function NotebookListScreen() {
           />
         ) : notebooks.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>Start with a notebook</Text>
+            <Text style={styles.emptyTitle}>Make your first study room</Text>
             <Text style={styles.emptyText}>
-              Create one for a course, then add lecture notes or readings as
-              PDFs.
+              Give one course or project a home, then add the PDFs you want
+              to explore.
             </Text>
           </View>
         ) : (
@@ -186,12 +186,12 @@ export default function NotebookListScreen() {
                 style={styles.notebookMain}
               >
                 <View style={styles.notebookIcon}>
-                  <Text style={styles.notebookIconText}>N</Text>
+                  <Text style={styles.notebookIconText}>M</Text>
                 </View>
                 <View style={styles.notebookDetails}>
                   <Text style={styles.notebookName}>{notebook.name}</Text>
                   <Text style={styles.notebookDate}>
-                    Updated {new Date(notebook.updated_at).toLocaleDateString()}
+                    Touched {new Date(notebook.updated_at).toLocaleDateString()}
                   </Text>
                 </View>
                 <Text style={styles.chevron}>›</Text>
@@ -228,14 +228,14 @@ export default function NotebookListScreen() {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>
-              {editingNotebook ? 'Rename notebook' : 'Create notebook'}
+              {editingNotebook ? 'Rename study room' : 'Create study room'}
             </Text>
             <TextInput
               autoFocus
               maxLength={80}
               onChangeText={setName}
               onSubmitEditing={() => void saveNotebook()}
-              placeholder="e.g. Biology 201"
+              placeholder="e.g. Modern history notes"
               placeholderTextColor={colors.muted}
               returnKeyType="done"
               style={styles.input}
@@ -251,7 +251,7 @@ export default function NotebookListScreen() {
               </View>
               <View style={styles.modalAction}>
                 <AppButton
-                  label={editingNotebook ? 'Save' : 'Create'}
+                  label={editingNotebook ? 'Save title' : 'Create room'}
                   onPress={() => void saveNotebook()}
                   loading={saving}
                 />
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   header: {
-    marginBottom: 25,
+    marginBottom: 28,
   },
   brand: {
     marginBottom: 9,
@@ -288,14 +288,14 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '700',
+    fontSize: 34,
+    fontWeight: '800',
     marginTop: 5,
   },
   subtitle: {
     color: colors.muted,
     fontSize: 15,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   sectionHeading: {
     alignItems: 'center',
@@ -306,8 +306,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
   },
   count: {
     color: colors.muted,
@@ -320,10 +320,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 17,
+    borderRadius: 22,
     borderWidth: 1,
     marginTop: 4,
-    padding: 25,
+    padding: 26,
   },
   emptyTitle: {
     color: colors.text,
@@ -340,10 +340,10 @@ const styles = StyleSheet.create({
   notebookCard: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 16,
+    borderRadius: 22,
     borderWidth: 1,
     marginBottom: 12,
-    padding: 14,
+    padding: 16,
   },
   notebookMain: {
     alignItems: 'center',
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
   notebookIcon: {
     alignItems: 'center',
     backgroundColor: colors.accentLight,
-    borderRadius: 12,
+    borderRadius: 16,
     height: 42,
     justifyContent: 'center',
     marginRight: 12,
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   notebookIconText: {
     color: colors.accent,
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   notebookDetails: {
     flex: 1,
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
   notebookName: {
     color: colors.text,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   notebookDate: {
     color: colors.muted,
@@ -408,14 +408,14 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
+    backgroundColor: 'rgba(23, 37, 32, 0.52)',
     flex: 1,
     justifyContent: 'center',
     padding: 20,
   },
   modalCard: {
     backgroundColor: colors.surface,
-    borderRadius: 20,
+    borderRadius: 26,
     padding: 22,
     width: '100%',
   },
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderColor: colors.border,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
     color: colors.text,
     fontSize: 16,

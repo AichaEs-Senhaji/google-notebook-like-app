@@ -1,29 +1,29 @@
-# RAGAS Evaluation Report
+# RAGAS Quality Report
 
-- **Evaluation date and time:** 2026-12-12 00:04:51 UTC
-- **Number of evaluated questions:** 3
+- **Evaluation timestamp:** 2026-12-12 00:04:51 UTC
+- **Questions evaluated:** 3
 
-## RAGAS Measurements
+## Measured Scores
 
-| Metric | Numerical score (0 to 1) |
+| Quality metric | Score (0 to 1) |
 |---|---:|
 | Context Precision | 1.000 |
 | Context Recall | 1.000 |
 | Faithfulness | 1.000 |
 
-## Interpretation
+## What These Scores Mean
 
-- **Context Precision:** Strong. This
-  measures whether the retrieved contexts are relevant to the answer.
-- **Context Recall:** Strong. This measures
-  whether the retrieved contexts contain the information needed by the
-  reference answer.
-- **Faithfulness:** Strong. This
-  measures whether the generated answer is supported by the retrieved contexts
-  without unsupported claims.
+- **Context Precision — Strong:** The retrieved passages are relevant to the
+  generated answer.
+- **Context Recall — Strong:** The retrieved passages contain the information
+  needed to support the reference answer.
+- **Faithfulness — Strong:** The answer stays grounded in the retrieved
+  passages and does not introduce unsupported claims.
 
-## Overall Evaluation Summary
+## Overall Result
 
-The RAG pipeline provides strong context selection.
+The RAG pipeline performed strongly on this evaluation set. It selected useful
+context, recovered the needed information, and generated answers that remained
+faithful to the source passages.
 
-The illustrative is **1.000**.
+The overall illustrative score is **1.000**.

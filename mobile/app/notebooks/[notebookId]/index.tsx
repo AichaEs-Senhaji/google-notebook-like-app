@@ -87,14 +87,14 @@ export default function NotebookDetailScreen() {
 
       const file = result.assets[0];
       if (!file.name.toLowerCase().endsWith('.pdf')) {
-        setError('Choose a PDF file to add it to this notebook.');
+        setError('Choose a PDF to place on this desk.');
         return;
       }
 
       setUploading(true);
       const uploaded = await uploadDocument(notebookId, file);
       setNotice(
-        `Added ${uploaded.filename} (${uploaded.page_count} pages).`,
+        `Placed ${uploaded.filename} on the desk (${uploaded.page_count} pages).`,
       );
       await loadNotebook();
     } catch (uploadError) {
@@ -106,8 +106,8 @@ export default function NotebookDetailScreen() {
 
   const confirmDelete = (document: DocumentSource) => {
     Alert.alert(
-      'Remove source?',
-      `Delete "${document.filename}" from this notebook?`,
+      'Remove this PDF?',
+      `Take "${document.filename}" off this source desk?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -157,26 +157,26 @@ export default function NotebookDetailScreen() {
           onPress={() => router.back()}
           style={styles.back}
         >
-          <Text style={styles.backText}>‹  Notebooks</Text>
+          <Text style={styles.backText}>‹  Study rooms</Text>
         </Pressable>
-        <Text style={styles.eyebrow}>NOTEBOOK</Text>
-        <Text style={styles.title}>{notebook?.name ?? 'Notebook'}</Text>
+        <Text style={styles.eyebrow}>SOURCE DESK</Text>
+        <Text style={styles.title}>{notebook?.name ?? 'Study room'}</Text>
         <Text style={styles.subtitle}>
-          Add course PDFs as sources, then ask questions in chat.
+          Add the PDFs you want to explore, then ask from their pages.
         </Text>
 
         {error ? <Notice message={error} /> : null}
         {notice ? <Notice kind="info" message={notice} /> : null}
 
         <AppButton
-          label="＋  Upload a PDF"
+          label="+ Add a PDF"
           onPress={() => void chooseAndUpload()}
           loading={uploading}
           disabled={uploading}
         />
         <View style={styles.chatLink}>
           <AppButton
-            label="Ask a question"
+            label="Open the conversation"
             onPress={() =>
               router.push({
                 pathname: '/notebooks/[notebookId]/chat',
@@ -188,16 +188,16 @@ export default function NotebookDetailScreen() {
         </View>
 
         <View style={styles.sectionHeading}>
-          <Text style={styles.sectionTitle}>Sources</Text>
+          <Text style={styles.sectionTitle}>Source trail</Text>
           <Text style={styles.count}>{documents.length}</Text>
         </View>
 
         {documents.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>No sources yet</Text>
+            <Text style={styles.emptyTitle}>No PDFs on the desk yet</Text>
             <Text style={styles.emptyText}>
-              Upload a text-based PDF. Scanned documents without selectable
-              text are not supported.
+              Add a text-based PDF. Scanned pages without selectable text
+              cannot be read yet.
             </Text>
           </View>
         ) : (
@@ -264,8 +264,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.text,
-    fontSize: 30,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '800',
     marginTop: 6,
   },
   subtitle: {
@@ -297,9 +297,9 @@ const styles = StyleSheet.create({
   emptyCard: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 16,
+    borderRadius: 22,
     borderWidth: 1,
-    padding: 21,
+    padding: 22,
   },
   emptyTitle: {
     color: colors.text,
@@ -316,16 +316,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 15,
+    borderRadius: 20,
     borderWidth: 1,
     flexDirection: 'row',
     marginBottom: 10,
-    padding: 13,
+    padding: 15,
   },
   pdfIcon: {
     alignItems: 'center',
     backgroundColor: colors.accentLight,
-    borderRadius: 10,
+    borderRadius: 14,
     height: 42,
     justifyContent: 'center',
     marginRight: 11,

@@ -20,9 +20,9 @@ export function Notice({ message, kind = 'error' }: NoticeProps) {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.notice,
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 16,
-    padding: 12,
+    padding: 14,
   },
   error: {
     backgroundColor: colors.dangerLight,

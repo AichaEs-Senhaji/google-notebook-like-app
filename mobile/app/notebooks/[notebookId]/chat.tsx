@@ -80,10 +80,10 @@ export default function ChatScreen() {
         </Pressable>
         <View style={styles.headerCopy}>
           <Text style={[styles.title, isDark && styles.darkText]}>
-            Study chat
+            Ask your sources
           </Text>
           <Text style={[styles.subtitle, isDark && styles.darkMuted]}>
-            Answers use this notebook&apos;s sources
+            Every answer keeps a page trail
           </Text>
         </View>
       </View>
@@ -108,10 +108,10 @@ export default function ChatScreen() {
             <View style={styles.sparkle}>
               <Text style={styles.sparkleText}>✦</Text>
             </View>
-            <Text style={styles.emptyTitle}>Ask about your course</Text>
+            <Text style={styles.emptyTitle}>Start a source-led conversation</Text>
             <Text style={styles.emptyText}>
-              Answers are based only on the PDFs in this notebook. Sources and
-              page numbers appear with each answer.
+              Ask a question from the PDFs on this desk. The answer and its
+              page references will appear together.
             </Text>
           </View>
         ) : (
@@ -134,7 +134,7 @@ export default function ChatScreen() {
         {sending ? (
           <View style={styles.pending}>
             <ActivityIndicator color={colors.accent} />
-            <Text style={styles.pendingText}>Searching your sources…</Text>
+            <Text style={styles.pendingText}>Tracing the source trail…</Text>
           </View>
         ) : null}
       </ScrollView>
@@ -146,7 +146,7 @@ export default function ChatScreen() {
           multiline
           onChangeText={setQuestion}
           onSubmitEditing={() => void sendQuestion()}
-          placeholder="Ask a question about your sources..."
+          placeholder="Ask from your PDFs..."
           placeholderTextColor={colors.muted}
           returnKeyType="send"
           style={[styles.input, isDark && styles.darkInput]}
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   darkScreen: {
-    backgroundColor: '#111827',
+    backgroundColor: '#172520',
   },
   header: {
     alignItems: 'center',
@@ -188,9 +188,9 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   darkHeader: {
-    backgroundColor: '#1f2937',
-    borderBottomColor: '#374151',
-    borderTopColor: '#374151',
+    backgroundColor: '#263934',
+    borderBottomColor: '#435650',
+    borderTopColor: '#435650',
   },
   back: {
     alignItems: 'center',
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     lineHeight: 34,
   },
   darkBackText: {
-    color: '#86c5a5',
+    color: '#f3b55f',
   },
   headerCopy: {
     flex: 1,
@@ -221,10 +221,10 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   darkText: {
-    color: '#f8fafc',
+    color: '#f8f3ea',
   },
   darkMuted: {
-    color: '#9ca3af',
+    color: '#aebbb6',
   },
   errorWrap: {
     paddingHorizontal: 16,
@@ -243,22 +243,22 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: 26,
     borderWidth: 1,
     maxWidth: 420,
     padding: 24,
   },
   sparkle: {
     alignItems: 'center',
-    backgroundColor: colors.accentLight,
-    borderRadius: 18,
+    backgroundColor: colors.highlight,
+    borderRadius: 20,
     height: 44,
     justifyContent: 'center',
     marginBottom: 14,
     width: 44,
   },
   sparkleText: {
-    color: colors.accent,
+    color: colors.forest,
     fontSize: 23,
   },
   emptyTitle: {
@@ -278,35 +278,35 @@ const styles = StyleSheet.create({
   },
   questionBubble: {
     alignSelf: 'flex-end',
-    backgroundColor: colors.accentLight,
-    borderRadius: 16,
+    backgroundColor: colors.forest,
+    borderRadius: 22,
     marginBottom: 10,
     maxWidth: '90%',
     paddingHorizontal: 15,
     paddingVertical: 12,
   },
   questionLabel: {
-    color: colors.accent,
+    color: colors.highlight,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
     marginBottom: 5,
   },
   questionText: {
-    color: colors.text,
+    color: colors.surface,
     fontSize: 15,
     lineHeight: 21,
   },
   answerCard: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
-    borderRadius: 16,
+    borderRadius: 22,
     borderWidth: 1,
     padding: 15,
   },
   darkCard: {
-    backgroundColor: '#1f2937',
-    borderColor: '#374151',
+    backgroundColor: '#263934',
+    borderColor: '#435650',
   },
   pending: {
     alignItems: 'center',
@@ -330,14 +330,14 @@ const styles = StyleSheet.create({
     paddingBottom: Platform.OS === 'ios' ? 24 : 12,
   },
   darkInput: {
-    backgroundColor: '#111827',
-    borderColor: '#374151',
-    color: '#e2e8f0',
+    backgroundColor: '#172520',
+    borderColor: '#435650',
+    color: '#dce3e0',
   },
   input: {
     backgroundColor: colors.background,
     borderColor: colors.border,
-    borderRadius: 15,
+    borderRadius: 18,
     borderWidth: 1,
     color: colors.text,
     flex: 1,
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   sendButton: {
     alignItems: 'center',
     backgroundColor: colors.accent,
-    borderRadius: 14,
+    borderRadius: 16,
     height: 46,
     justifyContent: 'center',
     width: 46,

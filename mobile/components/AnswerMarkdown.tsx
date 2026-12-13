@@ -57,12 +57,12 @@ function createMarkdownParser(citations: Citation[]) {
 
 function createMarkdownStyles(isDark: boolean): MarkdownStyleMap {
   const text = isDark ? '#e2e8f0' : colors.text;
-  const heading = isDark ? '#f8fafc' : '#0f172a';
+  const heading = isDark ? '#f8f3ea' : colors.text;
   const muted = isDark ? '#94a3b8' : colors.muted;
-  const border = isDark ? '#374151' : colors.border;
-  const surface = isDark ? '#1f2937' : colors.surface;
-  const soft = isDark ? '#273449' : '#f8fafc';
-  const codeBackground = isDark ? '#111827' : '#f1f5f9';
+  const border = isDark ? '#435650' : colors.border;
+  const surface = isDark ? '#263934' : colors.surface;
+  const soft = isDark ? '#31443e' : '#f6efe3';
+  const codeBackground = isDark ? '#172520' : '#efe6d8';
 
   return {
     body: {
@@ -126,7 +126,7 @@ function createMarkdownStyles(isDark: boolean): MarkdownStyleMap {
     },
     blockquote: {
       backgroundColor: soft,
-      borderColor: isDark ? '#4b8065' : '#8db29c',
+      borderColor: isDark ? '#f3b55f' : colors.accent,
       borderLeftWidth: 3,
       borderRadius: 5,
       marginVertical: 8,
@@ -136,7 +136,7 @@ function createMarkdownStyles(isDark: boolean): MarkdownStyleMap {
     code_inline: {
       backgroundColor: codeBackground,
       borderRadius: 4,
-      color: isDark ? '#c4b5fd' : '#6d28d9',
+      color: isDark ? '#f3b55f' : '#8a4d39',
       fontFamily: 'monospace',
       fontSize: 13,
       paddingHorizontal: 4,
@@ -207,7 +207,7 @@ function createMarkdownStyles(isDark: boolean): MarkdownStyleMap {
       marginVertical: 12,
     },
     link: {
-      color: isDark ? '#86c5a5' : colors.accent,
+      color: isDark ? '#f3b55f' : colors.accent,
       textDecorationLine: 'underline',
     },
     text: {
@@ -255,7 +255,7 @@ export default function AnswerMarkdown({
           style={[
             styles.tr,
             node.index % 2 === 1 && {
-              backgroundColor: isDark ? '#273449' : '#f8fafc',
+              backgroundColor: isDark ? '#31443e' : '#f6efe3',
             },
           ]}
         >
@@ -280,9 +280,9 @@ export default function AnswerMarkdown({
                 style={[
                   styles.link,
                   {
-                    backgroundColor: isDark ? '#234537' : colors.accentLight,
+                    backgroundColor: isDark ? '#523d34' : colors.accentLight,
                     borderRadius: 4,
-                    color: isDark ? '#b7e0c8' : colors.accent,
+                    color: isDark ? '#ffd18a' : '#8a4d39',
                     fontSize: 12,
                     fontWeight: '700',
                     overflow: 'hidden',
@@ -322,7 +322,9 @@ export default function AnswerMarkdown({
   return (
     <View>
       <View style={styles.toolbar}>
-        <Text style={[styles.label, isDark && styles.darkMuted]}>ANSWER</Text>
+        <Text style={[styles.label, isDark && styles.darkMuted]}>
+          SYNTHESIS
+        </Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => void copyAnswer()}
@@ -353,7 +355,7 @@ export default function AnswerMarkdown({
           ]}
         >
           <Text style={[styles.citationHeading, isDark && styles.darkMuted]}>
-            SOURCES
+            SOURCE TRAIL
           </Text>
           {citations.map((citation) => (
             <Pressable
@@ -396,10 +398,10 @@ const styles = StyleSheet.create({
     letterSpacing: 0.9,
   },
   darkMuted: {
-    color: '#9ca3af',
+    color: '#aebbb6',
   },
   darkText: {
-    color: '#e2e8f0',
+    color: '#dce3e0',
   },
   copyButton: {
     borderRadius: 7,
